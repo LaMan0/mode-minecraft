@@ -1,0 +1,14 @@
+{
+  "type": "caliberforge:gunsmithing",
+  "pattern": [
+    "LGL"
+  ],
+  "key": {
+    "L": "caliberforge:lead_nugget",
+    "G": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "caliberforge:light_rounds",
+    "count": 16
+  }
+}

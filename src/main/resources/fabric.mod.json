@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "caliberforge",
+	"version": "${version}",
+	"name": "Caliber & Forge",
+	"description": "Armurerie tactique et métallurgie : minerais, munitions, établi d'armurerie et quatre armes à feu fonctionnelles.",
+	"authors": [
+		"LaMan0"
+	],
+	"contact": {
+		"homepage": "https://github.com/LaMan0/mode-minecraft",
+		"sources": "https://github.com/LaMan0/mode-minecraft"
+	},
+	"license": "MIT",
+	"icon": "assets/caliberforge/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.laman0.caliberforge.CaliberForge"
+		],
+		"client": [
+			"com.laman0.caliberforge.client.CaliberForgeClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "caliberforge.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

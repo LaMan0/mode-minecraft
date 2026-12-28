@@ -1,0 +1,15 @@
+{
+  "values": [
+    "caliberforge:lead_ore",
+    "caliberforge:deepslate_lead_ore",
+    "caliberforge:sulfur_ore",
+    "caliberforge:nitre_ore",
+    "caliberforge:deepslate_nitre_ore",
+    "caliberforge:raw_lead_block",
+    "caliberforge:raw_sulfur_block",
+    "caliberforge:raw_nitre_block",
+    "caliberforge:lead_block",
+    "caliberforge:sulfur_block",
+    "caliberforge:nitre_block"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "caliberforge:titanium_ingot",
+    "caliberforge:lead_ingot",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "caliberforge:heavy_rounds",
+    "count": 4
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "caliberforge:gunsmithing",
+  "pattern": [
+    "TTT",
+    "LTT",
+    "LGL"
+  ],
+  "key": {
+    "T": "caliberforge:titanium_ingot",
+    "L": "caliberforge:lead_ingot",
+    "G": "caliberforge:enhanced_gunpowder"
+  },
+  "result": {
+    "id": "caliberforge:sniper_rifle",
+    "count": 1
+  }
+}

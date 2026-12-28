@@ -1,0 +1,18 @@
+{
+  "type": "caliberforge:gunsmithing",
+  "pattern": [
+    " T ",
+    "LPL",
+    " G "
+  ],
+  "key": {
+    "T": "caliberforge:titanium_ingot",
+    "L": "caliberforge:lead_ingot",
+    "P": "minecraft:paper",
+    "G": "caliberforge:enhanced_gunpowder"
+  },
+  "result": {
+    "id": "caliberforge:heavy_rounds",
+    "count": 6
+  }
+}

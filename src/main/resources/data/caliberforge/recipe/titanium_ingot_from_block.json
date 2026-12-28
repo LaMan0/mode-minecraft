@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "caliberforge:titanium_block"
+  ],
+  "result": {
+    "id": "caliberforge:titanium_ingot",
+    "count": 9
+  }
+}

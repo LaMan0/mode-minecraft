@@ -1,0 +1,16 @@
+{
+  "type": "caliberforge:gunsmithing",
+  "pattern": [
+    "LPL",
+    "GPG"
+  ],
+  "key": {
+    "L": "caliberforge:lead_ingot",
+    "P": "minecraft:paper",
+    "G": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "caliberforge:shotgun_shells",
+    "count": 6
+  }
+}

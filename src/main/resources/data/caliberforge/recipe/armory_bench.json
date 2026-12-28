@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "L": "caliberforge:lead_ingot",
+    "W": "minecraft:crafting_table",
+    "G": "caliberforge:enhanced_gunpowder"
+  },
+  "pattern": [
+    "III",
+    "LWL",
+    "GLG"
+  ],
+  "result": {
+    "id": "caliberforge:armory_bench",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:gunpowder",
+    "caliberforge:sulfur_ingot",
+    "caliberforge:nitre_ingot",
+    [
+      "minecraft:coal",
+      "minecraft:charcoal"
+    ]
+  ],
+  "result": {
+    "id": "caliberforge:enhanced_gunpowder",
+    "count": 2
+  }
+}

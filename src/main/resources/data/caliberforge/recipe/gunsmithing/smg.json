@@ -1,0 +1,17 @@
+{
+  "type": "caliberforge:gunsmithing",
+  "pattern": [
+    "TTT",
+    "TTT",
+    "LGL"
+  ],
+  "key": {
+    "T": "caliberforge:titanium_ingot",
+    "L": "caliberforge:lead_ingot",
+    "G": "caliberforge:enhanced_gunpowder"
+  },
+  "result": {
+    "id": "caliberforge:smg",
+    "count": 1
+  }
+}

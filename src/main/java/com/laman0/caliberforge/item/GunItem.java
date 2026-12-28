@@ -1,0 +1,103 @@
+package com.laman0.caliberforge.item;
+
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import com.laman0.caliberforge.entity.AbstractBulletEntity;
+import com.laman0.caliberforge.registry.ModComponents;
+
+/**
+ * Base item for every firearm of Caliber &amp; Forge.
+ * Right click notifies the client input handler, which asks the server to fire or reload.
+ * The remaining rounds are shown in the action bar, on the durability bar and in the item tooltip.
+ */
+public abstract class GunItem extends Item {
+	private final GunSpec spec;
+
+	protected GunItem(GunSpec spec, Item.Properties properties) {
+		super(properties
+				.component(ModComponents.GUN_SPEC, spec)
+				.component(ModComponents.GUN_STATE, GunState.full(spec)));
+		this.spec = spec;
+	}
+
+	public GunSpec spec() {
+		return this.spec;
+	}
+
+	/**
+	 * A gun is automatic when its fire cooldown is at most two ticks (the SMG).
+	 */
+	public boolean automatic() {
+		return this.spec.fireCooldownTicks() <= 2;
+	}
+
+	public boolean hasScope() {
+		return false;
+	}
+
+	public abstract SoundEvent fireSound();
+
+	public abstract float fireVolume();
+
+	public abstract AbstractBulletEntity createBullet(ServerLevel level, LivingEntity owner, Vec3 spawnPosition, ItemStack ammoStack);
+
+	@Override
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
+		if (level.isClientSide() && player.isLocalPlayer()) {
+			GunClientHooks.onClientUse(hand);
+		}
+
+		return InteractionResult.SUCCESS;
+	}
+
+	@Override
+	public boolean isBarVisible(ItemStack stack) {
+		GunState state = stack.getOrDefault(ModComponents.GUN_STATE, GunState.full(this.spec));
+		return state.isReloading() || state.ammo() < this.spec.magazineSize();
+	}
+
+	@Override
+	public int getBarWidth(ItemStack stack) {
+		GunState state = stack.getOrDefault(ModComponents.GUN_STATE, GunState.full(this.spec));
+
+		if (state.isReloading()) {
+			int elapsed = this.spec.reloadTicks() - state.reloadTicks();
+			return Mth.clamp(Math.round(13.0F * elapsed / this.spec.reloadTicks()), 1, 13);
+		}
+
+		return Mth.clamp(Math.round(13.0F * state.ammo() / this.spec.magazineSize()), 0, 13);
+	}
+
+	@Override
+	public int getBarColor(ItemStack stack) {
+		GunState state = stack.getOrDefault(ModComponents.GUN_STATE, GunState.full(this.spec));
+
+		if (state.isReloading()) {
+			return Mth.hsvToRgb(0.13F, 0.9F, 1.0F);
+		}
+
+		float loadedFraction = (float) state.ammo() / this.spec.magazineSize();
+		return Mth.hsvToRgb(Mth.clamp(loadedFraction, 0.0F, 1.0F) * 0.33F, 0.85F, 0.95F);
+	}
+
+	/**
+	 * Spawns the muzzle flash and smoke for one shot at the given position.
+	 */
+	protected static void spawnMuzzleEffects(ServerLevel level, Vec3 position, boolean heavy) {
+		level.sendParticles(ParticleTypes.FLAME, position.x, position.y, position.z, 2, 0.02, 0.02, 0.02, 0.015);
+		level.sendParticles(heavy ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, position.x, position.y, position.z,
+				heavy ? 5 : 3, 0.04, 0.04, 0.04, 0.012);
+		level.sendParticles(ParticleTypes.WHITE_SMOKE, position.x, position.y, position.z, heavy ? 4 : 2, 0.03, 0.03, 0.03, 0.02);
+	}
+}
