@@ -69,9 +69,10 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
 `assets/caliberforge/models/item/<arme>_in_hand.json` et leurs planches de matières dans
 `assets/caliberforge/textures/item/<arme>_model.png`.
 
-- **Visée** : maintenir le clic droit avec une arme en main épaule l'arme. Le champ de vision se
-  resserre progressivement (×0,85 pour le pistolet, la mitraillette et le fusil à pompe, ×0,55 pour
-  le fusil de précision) et la dispersion du tir est divisée par deux.
+- **Visée** : maintenir le clic droit avec une arme en main épaule l'arme : le modèle 3D remonte
+  progressivement au centre de l'écran (pose épaulée, alignée sur le réticule) et redescend quand on
+  relâche. Le champ de vision se resserre (×0,85 pour le pistolet, la mitraillette et le fusil à
+  pompe, ×0,55 pour le fusil de précision) et la dispersion du tir est divisée par deux.
 - **Tir** : clic gauche. Un clic = un tir pour le pistolet, le fusil à pompe et le fusil de
   précision ; maintenir le clic gauche pour la mitraillette. Avec une arme en main, le clic gauche
   ne frappe pas et ne casse pas les blocs. On peut viser (clic droit) et tirer (clic gauche) en
@@ -100,10 +101,23 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
 
 | Action | Commande |
 | --- | --- |
-| Viser | Maintenir le clic droit avec l'arme en main (zoom, dispersion divisée par deux) |
+| Viser | Maintenir le clic droit avec l'arme en main (pose épaulée au centre de l'écran, zoom, dispersion divisée par deux) |
 | Tirer | Clic gauche (un clic = un tir pour pistolet, fusil à pompe et fusil de précision ; maintenir pour la mitraillette) |
 | Recharger | `R` (configurable) |
 | Ouvrir l'établi d'armurerie | Clic droit sur le bloc |
+
+---
+
+## Documentation (wiki)
+
+Le wiki du mod se trouve dans le dossier [`wiki/`](wiki/Home.md) :
+
+- [Accueil](wiki/Home.md) — vue d'ensemble, sommaire et démarrage rapide ;
+- [Blocs et minerais](wiki/Blocs-et-minerais.md) — gisements, minage, fonte, blocs bruts et blocs de stockage ;
+- [Munitions](wiki/Munitions.md) — poudre à canon améliorée, balles, cartouches et balles lourdes ;
+- [Établi d'armurerie](wiki/Etabli-d-armurerie.md) — fabrication, utilisation et recettes d'armurerie ;
+- [Armes](wiki/Armes.md) — statistiques, craft et conseils pour les 4 armes ;
+- [Combat et contrôles](wiki/Combat-et-controles.md) — commandes, visée, tir, rechargement, HUD et dégâts.
 
 ---
 
@@ -174,6 +188,7 @@ l'onglet **Actions** du dépôt : ouvrez le dernier workflow, puis téléchargez
 ├── gradle.properties             # Versions Minecraft, Loader, Fabric API et Loom
 ├── settings.gradle               # Dépôt de plugins Fabric
 ├── generate_textures.py          # Script Python (stdlib) générant les textures 16x16, la GUI et l'icône
+├── wiki/                         # Wiki du mod : blocs, minerais, munitions, armes, recettes, contrôles
 ├── src/main/java/...             # Code commun : blocs, objets, entités, recettes, réseau, worldgen
 ├── src/client/java/...           # Code client : écran de l'établi, HUD, recul caméra, zoom, mixin FOV
 ├── src/main/resources/           # Assets, données, langues, mélange client

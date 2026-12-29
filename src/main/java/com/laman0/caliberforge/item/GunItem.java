@@ -61,6 +61,25 @@ public abstract class GunItem extends Item {
 		return 0.85F;
 	}
 
+	/**
+	 * View-space transform applied to the first-person gun model while aiming.
+	 *
+	 * @param leftArm true when the player's main arm is the left one
+	 */
+	public AimPose aimPose(boolean leftArm) {
+		return leftArm ? this.aimPoseLeft() : this.aimPoseRight();
+	}
+
+	/**
+	 * Shouldered pose for a right-handed player (main arm is the right arm).
+	 */
+	public abstract AimPose aimPoseRight();
+
+	/**
+	 * Shouldered pose for a left-handed player (main arm is the left arm).
+	 */
+	public abstract AimPose aimPoseLeft();
+
 	public abstract SoundEvent fireSound();
 
 	public abstract float fireVolume();

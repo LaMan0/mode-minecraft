@@ -29,8 +29,23 @@ public final class SniperRifleItem extends GunItem {
 			1.35F
 	);
 
+	private static final AimPose AIM_RIGHT = new AimPose(
+			-0.49846F, 0.29414F, -0.24701F, -0.05301F, -0.12893F, -0.03295F, 0.98969F);
+	private static final AimPose AIM_LEFT = new AimPose(
+			0.4781F, 0.29591F, -0.24523F, -0.05073F, 0.13167F, -0.01929F, 0.98981F);
+
 	public SniperRifleItem(Item.Properties properties) {
 		super(SPEC, properties);
+	}
+
+	@Override
+	public AimPose aimPoseRight() {
+		return AIM_RIGHT;
+	}
+
+	@Override
+	public AimPose aimPoseLeft() {
+		return AIM_LEFT;
 	}
 
 	@Override

@@ -28,8 +28,23 @@ public final class SmgItem extends GunItem {
 			1.45F
 	);
 
+	private static final AimPose AIM_RIGHT = new AimPose(
+			-0.49687F, 0.30559F, -0.07707F, -0.05301F, -0.13707F, -0.04211F, 0.98824F);
+	private static final AimPose AIM_LEFT = new AimPose(
+			0.47167F, 0.30804F, -0.07443F, -0.05058F, 0.14072F, -0.02755F, 0.98837F);
+
 	public SmgItem(Item.Properties properties) {
 		super(SPEC, properties);
+	}
+
+	@Override
+	public AimPose aimPoseRight() {
+		return AIM_RIGHT;
+	}
+
+	@Override
+	public AimPose aimPoseLeft() {
+		return AIM_LEFT;
 	}
 
 	@Override

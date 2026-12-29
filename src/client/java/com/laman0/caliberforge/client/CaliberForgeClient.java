@@ -31,9 +31,9 @@ import com.laman0.caliberforge.registry.ModMenus;
 /**
  * Client entrypoint: renderers, armory bench screen, key binding and firearm input.
  *
- * <p>Input model: with a gun in the main hand, holding right click aims (zoomed field of view and
- * tighter spread while the click is held), left click fires (one shot per click for
- * semi-automatic guns, continuous fire while held for the automatic SMG) and the R key reloads.
+ * <p>Input model: with a gun in the main hand, holding right click aims (shouldered pose, zoomed
+ * field of view and tighter spread while the click is held), left click fires (one shot per click
+ * for semi-automatic guns, continuous fire while held for the automatic SMG) and the R key reloads.
  * The left click is captured through {@link ClientPreAttackCallback}: while a gun is held, the
  * vanilla punch and block breaking are cancelled and every click or held press becomes a fire
  * request.</p>

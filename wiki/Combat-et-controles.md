@@ -1,0 +1,100 @@
+# Combat et contrôles
+
+## Commandes
+
+| Action | Commande |
+| --- | --- |
+| Viser | Maintenir le **clic droit** avec une arme en main |
+| Tirer | **Clic gauche** (un clic = un tir pour le pistolet, le fusil à pompe et le fusil de précision ; maintenir pour la mitraillette) |
+| Recharger | `R` (configurable dans Options → Commandes → catégorie **Caliber & Forge**) |
+| Ouvrir l'établi d'armurerie | Clic droit sur le bloc |
+| Changer d'objet / utiliser un autre objet | Commandes vanilla habituelles |
+
+Avec une arme dans la **main principale**, le clic gauche ne frappe pas au corps à corps et ne
+casse pas les blocs : il sert uniquement à tirer. Le clic droit sur un coffre, une porte ou
+l'établi d'armurerie ouvre toujours le bloc comme d'habitude. L'arme doit être tenue dans la main
+principale pour viser et tirer.
+
+## Viser (clic droit maintenu)
+
+Maintenir le clic droit épaule l'arme :
+
+- **Pose épaulée** : le modèle 3D de l'arme remonte progressivement du coin bas-droit (ou bas-gauche
+  pour un joueur gaucher) vers le **centre de l'écran**, aligné sur le réticule, puis redescend
+  quand vous relâchez le bouton.
+- **Zoom du champ de vision** : ×0,85 pour le pistolet, la mitraillette et le fusil à pompe ;
+  ×0,55 pour le fusil de précision.
+- **Dispersion divisée par deux** : 0,8° → 0,4° (pistolet), 2,5° → 1,25° (mitraillette),
+  cône de 8° → 4° (fusil à pompe), 0,05° → 0,025° (fusil de précision).
+- La visée s'interrompt toute seule si vous ouvrez un écran (inventaire, coffre…) ou pendant un
+  rechargement ; l'arme redescend alors à sa position normale.
+- On peut **viser et tirer en même temps** : maintenir le clic droit et cliquer (ou maintenir) le
+  clic gauche.
+
+## Tirer (clic gauche)
+
+- **Pistolet tactique, fusil à pompe, fusil de précision** : un clic = un tir. La cadence propre à
+  l'arme (0,3 s, 1,1 s, 1,75 s) s'applique : un clic pendant la cadence ne déclenche rien.
+- **Mitraillette** : maintenir le clic gauche envoie une balle toutes les 2 ticks (10 tirs/s) tant
+  qu'il reste des munitions.
+- **Chargeur vide** : le clic gauche suivant lance automatiquement un rechargement s'il reste des
+  munitions dans l'inventaire.
+- **Pendant un rechargement**, impossible de tirer.
+- Chaque tir applique un **recul** à la caméra : le réticule monte progressivement, un peu plus à
+  chaque balle pour la mitraillette.
+- Le tir utilise la direction du regard au moment où le serveur valide le coup ; les balles
+  partent du canon, légèrement en avant des yeux.
+
+## Recharger
+
+- Touche **`R`** par défaut (modifiable dans les commandes du jeu, catégorie *Caliber & Forge*).
+- Le rechargement consomme les **munitions correspondantes** de l'inventaire à la fin du
+  rechargement (toutes les piles du bon type sont additionnées).
+- Un rechargement ne démarre que si le chargeur n'est pas plein et qu'il reste au moins une
+  munition du bon type (sinon un simple clic métallique retentit).
+- Pendant le rechargement : des sons d'arbalète s'enchaînent, la barre sous l'objet montre la
+  progression et la barre d'action affiche le temps restant.
+- À la fin, le chargeur est rempli au maximum avec les munitions disponibles ; le fusil à pompe
+  ajoute un cliquetis métallique.
+
+## HUD et retours à l'écran
+
+| Élément | Ce qu'il affiche |
+| --- | --- |
+| Barre d'action (au-dessus de la barre d'objets) | Nom de l'arme, munitions du chargeur (`x / y`), réserve totale de munitions du bon type ; état « Rechargement… » ; messages « Appuie sur R pour recharger » ou « Plus de munitions » |
+| Barre sous l'objet (remplace la durabilité) | Chargeur restant (vert → rouge quand il baisse) ou progression du rechargement (orange) |
+| Infobulle de l'arme (survol dans l'inventaire) | Dégâts, munitions, chargeur, cadence, temps de rechargement, particularité et rappel des commandes (clic droit : viser · clic gauche : tirer) |
+| Effets de tir | Flamme et fumée à la sortie du canon, recul de la caméra, son propre à chaque arme |
+| Impacts | Particules sur l'entité ou le bloc touché, petit claquement métallique sur les blocs |
+
+## Dégâts et projectiles
+
+| Arme | Type de dégâts | Dégâts | Particularités |
+| --- | --- | --- | --- |
+| Pistolet tactique | `caliberforge:pistol_bullet` | 6 | Projectile rapide sans gravité |
+| Mitraillette | `caliberforge:smg_bullet` | 4 | Rafale de 10 balles/s, chaque balle compte |
+| Fusil à pompe | `caliberforge:shotgun_pellet` | 5 × 6 plombs | Cône de 6 plombs, portée ≈ 28 blocs |
+| Fusil de précision | `caliberforge:sniper_bullet` | 24 | Ignore les armures et les enchantements de protection |
+
+- Tous les projectiles sont des projectiles de dégâts (`is_projectile`), volent **sans gravité ni
+  ralentissement** et disparaissent au premier impact ou après leur durée de vie.
+- Tous ignorent la **période d'invulnérabilité** après un coup (`bypasses_cooldown`) : plusieurs
+  balles rapprochées infligent bien tous leurs dégâts.
+- Les messages de mort utilisent le nom de l'arme utilisée (par exemple « X a été abattu par Y avec
+  Pistolet tactique »).
+
+## Conseils de combat
+
+- **Pistolet** : visez au clic droit pour doubler la précision ; parfait pour économiser les
+  munitions.
+- **Mitraillette** : gardez le clic gauche enfoncé à moyenne portée ; visez pour resserrer la
+  dispersion, mais la réserve de balles part très vite.
+- **Fusil à pompe** : réservez-le aux distances courtes (moins de 15 blocs) et utilisez la visée
+  pour concentrer les plombs.
+- **Fusil de précision** : installez-vous à distance, visez (zoom ×0,55, pose épaulée) et placez
+  une balle par cible ; les cibles en armure ne résistent pas à ses 24 dégâts.
+- **Accroupi** : réduit votre silhouette et vous permet de viser ou tirer dans la même posture
+  (le zoom vient toujours du clic droit, pas de l'accroupissement).
+- **Multijoueur** : le serveur et le client doivent tous deux avoir Caliber & Forge et Fabric API.
+
+Voir aussi : [Armes](Armes.md) · [Munitions](Munitions.md) · [Établi d'armurerie](Etabli-d-armurerie.md)
