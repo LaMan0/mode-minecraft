@@ -22,6 +22,8 @@ import com.laman0.caliberforge.registry.ModComponents;
  */
 public final class GunService {
 	private static final int RELOAD_SOUND_INTERVAL_TICKS = 10;
+	/** Spread is multiplied by this factor while the shooter aims (right click held). */
+	private static final float AIM_SPREAD_MULTIPLIER = 0.5F;
 
 	private GunService() {
 	}
@@ -32,8 +34,10 @@ public final class GunService {
 
 	/**
 	 * Fires one shot from the gun held in the given hand, if it is ready.
+	 *
+	 * @param aiming true when the shooter holds right click, which halves the spread
 	 */
-	public static void fire(ServerLevel level, ServerPlayer player, InteractionHand hand) {
+	public static void fire(ServerLevel level, ServerPlayer player, InteractionHand hand, boolean aiming) {
 		ItemStack stack = player.getItemInHand(hand);
 
 		if (!(stack.getItem() instanceof GunItem gun)) {
@@ -59,9 +63,10 @@ public final class GunService {
 		Vec3 spawnPosition = player.getEyePosition().add(look.scale(0.75)).add(0.0, -0.08, 0.0);
 		ItemStack ammoStack = new ItemStack(spec.ammoType().item());
 		RandomSource random = player.getRandom();
+		float spread = aiming ? spec.spreadDegrees() * AIM_SPREAD_MULTIPLIER : spec.spreadDegrees();
 
 		for (int pellet = 0; pellet < spec.pellets(); pellet++) {
-			Vec3 direction = spreadDirection(look, spec.spreadDegrees(), random);
+			Vec3 direction = spreadDirection(look, spread, random);
 			AbstractBulletEntity bullet = gun.createBullet(level, player, spawnPosition, ammoStack);
 			bullet.shoot(direction.x, direction.y, direction.z, spec.projectileSpeed(), 0.0F);
 			level.addFreshEntity(bullet);

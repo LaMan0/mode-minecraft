@@ -27,7 +27,7 @@ public final class ModNetworking {
 
 			if (stack.getItem() instanceof GunItem) {
 				// GunService.fire enforces the fire cooldown, the magazine and the reload state.
-				GunService.fire(player.level(), player, hand);
+				GunService.fire(player.level(), player, hand, payload.aiming());
 			}
 		});
 

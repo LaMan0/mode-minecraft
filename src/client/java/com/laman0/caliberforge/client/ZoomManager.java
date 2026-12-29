@@ -7,11 +7,11 @@ import com.laman0.caliberforge.item.GunItem;
 import com.laman0.caliberforge.item.GunState;
 
 /**
- * Smooth field-of-view zoom for scoped weapons. The value is read by the client mixin on
- * {@code AbstractClientPlayer#getFieldOfViewModifier}.
+ * Smooth field-of-view zoom while aiming (right click held). Every gun has its own zoom factor:
+ * light for pistols, SMG and shotgun, strong for the scoped sniper rifle. The value is read by
+ * the client mixin on {@code AbstractClientPlayer#getFieldOfViewModifier}.
  */
 public final class ZoomManager {
-	private static final float SCOPE_FOV_MULTIPLIER = 0.55F;
 	private static final float SMOOTHING = 0.35F;
 
 	private static float currentMultiplier = 1.0F;
@@ -21,9 +21,9 @@ public final class ZoomManager {
 	}
 
 	public static void update(Minecraft client, LocalPlayer player, GunItem gun, GunState state) {
-		boolean aiming = client.options.keyUse.isDown() || player.isShiftKeyDown();
-		boolean active = gun.hasScope() && !state.isReloading() && client.gui.screen() == null && aiming;
-		targetMultiplier = active ? SCOPE_FOV_MULTIPLIER : 1.0F;
+		boolean holdingAim = client.options.keyUse.isDown() && !player.isUsingItem();
+		boolean active = holdingAim && !state.isReloading() && client.gui.screen() == null;
+		targetMultiplier = active ? gun.aimFovMultiplier() : 1.0F;
 	}
 
 	public static void setInactive() {

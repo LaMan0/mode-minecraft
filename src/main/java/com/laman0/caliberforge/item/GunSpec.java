@@ -96,6 +96,7 @@ public record GunSpec(
 		tooltip.accept(Component.translatable("tooltip.caliberforge.gun.fire_rate", formatNumber(20.0F / this.fireCooldownTicks)).withStyle(ChatFormatting.GRAY));
 		tooltip.accept(Component.translatable("tooltip.caliberforge.gun.reload", formatNumber(this.reloadTicks / 20.0F)).withStyle(ChatFormatting.GRAY));
 		tooltip.accept(Component.translatable(this.traitKey()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+		tooltip.accept(Component.translatable("tooltip.caliberforge.gun.controls").withStyle(ChatFormatting.DARK_GRAY));
 	}
 
 	public static String formatNumber(float value) {

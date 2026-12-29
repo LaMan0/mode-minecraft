@@ -56,9 +56,9 @@ entièrement synchronisés serveur/client, et le contenu de l'établi est sauveg
 | Arme | Munitions | Chargeur | Dégâts | Cadence | Rechargement | Particularités |
 | --- | --- | --- | --- | --- | --- | --- |
 | **Pistolet tactique** | Balles légères | 12 | 6 | Semi-auto (1 tir par clic, 0,3 s) | 1,4 s | Précis, recul modéré, starter mid-game |
-| **Mitraillette (SMG)** | Balles légères | 30 | 4 | Automatique (10 coups/s, maintien du clic droit) | 2,1 s | Très haute cadence, léger recul |
+| **Mitraillette (SMG)** | Balles légères | 30 | 4 | Automatique (10 coups/s, maintien du clic gauche) | 2,1 s | Très haute cadence, léger recul |
 | **Fusil à pompe** | Cartouches | 6 | 5 × 6 plombs | Semi-auto (1,1 s) | 2,6 s | Cône de 6 plombs, fort recul, portée courte (env. 28 blocs) |
-| **Fusil de précision** | Balles lourdes | 4 | 24 | Semi-auto (1,75 s) | 3,2 s | Longue portée, perce-armures et enchantements, zoom ×0,55 en visant ou accroupi, tirable accroupi |
+| **Fusil de précision** | Balles lourdes | 4 | 24 | Semi-auto (1,75 s) | 3,2 s | Longue portée, perce-armures et enchantements, zoom ×0,55 en visant (clic droit) |
 
 Chaque arme possède sa propre entité projectile (`pistol_bullet`, `smg_bullet`, `shotgun_pellet`,
 `sniper_bullet`), son type de dégâts, sa vitesse, sa dispersion, son recul et ses sons.
@@ -69,11 +69,16 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
 `assets/caliberforge/models/item/<arme>_in_hand.json` et leurs planches de matières dans
 `assets/caliberforge/textures/item/<arme>_model.png`.
 
-- **Rechargement** : touche `R` (configurable) ou `Maj + clic droit`. Le rechargement consomme les
-  munitions correspondantes de l'inventaire. Un fusil de précision chargé tire lorsqu'on est
-  accroupi (pour pouvoir viser au zoom et faire feu) ; utilisez `R`, ou `Maj + clic droit` chargeur
-  vide, pour le recharger accroupi. Un chargeur vide se recharge aussi automatiquement au clic
-  suivant s'il reste des munitions.
+- **Visée** : maintenir le clic droit avec une arme en main épaule l'arme. Le champ de vision se
+  resserre progressivement (×0,85 pour le pistolet, la mitraillette et le fusil à pompe, ×0,55 pour
+  le fusil de précision) et la dispersion du tir est divisée par deux.
+- **Tir** : clic gauche. Un clic = un tir pour le pistolet, le fusil à pompe et le fusil de
+  précision ; maintenir le clic gauche pour la mitraillette. Avec une arme en main, le clic gauche
+  ne frappe pas et ne casse pas les blocs. On peut viser (clic droit) et tirer (clic gauche) en
+  même temps.
+- **Rechargement** : touche `R` (configurable). Le rechargement consomme les munitions
+  correspondantes de l'inventaire. Un chargeur vide se recharge aussi automatiquement au clic
+  gauche suivant s'il reste des munitions.
 - **Affichage des munitions** : action bar (chargeur + réserve + état de rechargement), barre de
   durabilité de l'objet et tooltip complet (dégâts, munitions, chargeur, cadence, rechargement,
   particularités).
@@ -81,7 +86,7 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
   pitchés (arbalète, pétard, explosion, cliquetis métallique), particules d'impact et son sec sur
   les blocs.
 - **Fusil de précision** : les dégâts ignorent les armures et les enchantements de protection, et
-  le champ de vision se resserre progressivement quand vous visez ou êtes accroupi.
+  le champ de vision se resserre fortement quand vous visez (clic droit maintenu).
 
 ### Onglet créatif et langues
 
@@ -95,9 +100,9 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
 
 | Action | Commande |
 | --- | --- |
-| Tirer | Clic droit (un clic = un tir pour pistolet, fusil à pompe et fusil de précision ; maintenir pour la mitraillette) |
-| Recharger | `R` ou `Maj + clic droit` (fusil de précision chargé et accroupi : `R`, ou `Maj + clic droit` une fois vide) |
-| Zoom du fusil de précision | Maintenir le clic droit ou être accroupi avec l'arme en main |
+| Viser | Maintenir le clic droit avec l'arme en main (zoom, dispersion divisée par deux) |
+| Tirer | Clic gauche (un clic = un tir pour pistolet, fusil à pompe et fusil de précision ; maintenir pour la mitraillette) |
+| Recharger | `R` (configurable) |
 | Ouvrir l'établi d'armurerie | Clic droit sur le bloc |
 
 ---

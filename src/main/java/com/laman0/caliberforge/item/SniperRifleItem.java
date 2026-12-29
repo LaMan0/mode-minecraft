@@ -13,7 +13,7 @@ import com.laman0.caliberforge.entity.SniperBulletEntity;
 
 /**
  * Sniper Rifle: extreme damage at long range, armour and enchantment piercing, and a scope
- * that zooms the field of view while aiming or sneaking.
+ * that zooms the field of view strongly while aiming (right click held).
  */
 public final class SniperRifleItem extends GunItem {
 	public static final GunSpec SPEC = new GunSpec(
@@ -34,8 +34,8 @@ public final class SniperRifleItem extends GunItem {
 	}
 
 	@Override
-	public boolean hasScope() {
-		return true;
+	public float aimFovMultiplier() {
+		return 0.55F;
 	}
 
 	@Override

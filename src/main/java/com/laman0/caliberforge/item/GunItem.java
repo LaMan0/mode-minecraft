@@ -21,8 +21,9 @@ import com.laman0.caliberforge.registry.ModComponents;
 
 /**
  * Base item for every firearm of Caliber &amp; Forge.
- * Right click notifies the client input handler, which asks the server to fire or reload.
- * The remaining rounds are shown in the action bar, on the durability bar and in the item tooltip.
+ * Holding right click aims the gun, left click fires it; the server validates every shot
+ * (cooldown, magazine, reload state). The remaining rounds are shown in the action bar, on the
+ * durability bar and in the item tooltip.
  */
 public abstract class GunItem extends Item {
 	/**
@@ -52,8 +53,12 @@ public abstract class GunItem extends Item {
 		return this.spec.fireCooldownTicks() <= 2;
 	}
 
-	public boolean hasScope() {
-		return false;
+	/**
+	 * Field-of-view multiplier applied while aiming (right click held). Scoped guns override this
+	 * with a stronger zoom.
+	 */
+	public float aimFovMultiplier() {
+		return 0.85F;
 	}
 
 	public abstract SoundEvent fireSound();
@@ -64,10 +69,8 @@ public abstract class GunItem extends Item {
 
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
-		if (level.isClientSide() && player.isLocalPlayer()) {
-			GunClientHooks.onClientUse(hand);
-		}
-
+		// Right click is the aim input: swallow the click so it cannot fall through to off-hand items.
+		// Aiming and firing are read from the raw key state by the client tick handler.
 		return InteractionResult.SUCCESS;
 	}
 
