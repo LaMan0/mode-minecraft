@@ -757,6 +757,66 @@ def make_gui():
 
 
 # ---------------------------------------------------------------------------
+# Firearm 3D model material sheets (16x16, 8 horizontal bands of 2 rows)
+# ---------------------------------------------------------------------------
+
+GUN_MODEL_BANDS = ("steel_light", "steel", "dark", "wood", "brass", "accent", "rubber", "lens")
+
+GUN_MODEL_PALETTES = {
+    "tactical_pistol": {
+        "steel_light": (150, 158, 170), "steel": (88, 96, 106), "dark": (62, 66, 73), "wood": (96, 76, 54),
+        "brass": (198, 156, 78), "accent": (216, 112, 44), "rubber": (54, 57, 62), "lens": (80, 150, 200),
+    },
+    "smg": {
+        "steel_light": (148, 152, 142), "steel": (84, 90, 92), "dark": (58, 62, 67), "wood": (120, 92, 58),
+        "brass": (196, 152, 74), "accent": (212, 122, 48), "rubber": (52, 55, 60), "lens": (80, 150, 200),
+    },
+    "pump_shotgun": {
+        "steel_light": (136, 142, 150), "steel": (78, 84, 94), "dark": (60, 62, 68), "wood": (128, 80, 42),
+        "brass": (202, 158, 78), "accent": (210, 110, 44), "rubber": (52, 54, 60), "lens": (80, 150, 200),
+    },
+    "sniper_rifle": {
+        "steel_light": (132, 142, 128), "steel": (84, 98, 76), "dark": (54, 58, 58), "wood": (104, 72, 44),
+        "brass": (200, 160, 82), "accent": (206, 124, 46), "rubber": (50, 53, 56), "lens": (86, 164, 214),
+    },
+}
+
+
+def _shade(rgb, factor):
+    return tuple(max(0, min(255, int(round(channel * factor)))) for channel in rgb)
+
+
+def make_gun_model_texture(path, palette, seed):
+    """Builds the material sheet used by a firearm's 3D in-hand model.
+
+    Each band (2 pixels high) is mapped to the faces of the cuboids that use the material:
+    a lighter top row and a darker bottom row give a small bevel, plus material details
+    (wood grain, rubber ribs, brass sheen, lens highlight).
+    """
+    rnd = random.Random(seed)
+    cv = Canvas()
+    for band_index, mat in enumerate(GUN_MODEL_BANDS):
+        y0 = band_index * 2
+        base = palette[mat]
+        for x in range(16):
+            for row in (0, 1):
+                factor = 1.10 if row == 0 else 0.90
+                if mat == "wood":
+                    factor += rnd.choice((-0.10, 0.0, 0.0, 0.06, 0.12))
+                    if x % 5 == band_index % 5:
+                        factor -= 0.12
+                elif mat == "rubber":
+                    factor += 0.08 if (x // 2) % 2 == 0 else -0.10
+                elif mat == "brass":
+                    factor += 0.10 if 2 <= x <= 6 else 0.0
+                elif mat == "lens":
+                    factor = 1.25 - abs(x - 5) * 0.05 + (0.18 if row == 0 else -0.10)
+                factor += rnd.choice((-0.045, -0.02, 0.0, 0.0, 0.02, 0.045))
+                cv.set(x, y0 + row, _shade(base, factor))
+    save_png(path, cv)
+
+
+# ---------------------------------------------------------------------------
 # Generation entry point
 # ---------------------------------------------------------------------------
 
@@ -830,6 +890,10 @@ def main():
         cv = Canvas()
         cv.sprite(rows, GUN_PALETTE)
         save_png(os.path.join(ITEM_DIR, name + ".png"), cv)
+
+    # Firearm 3D model material sheets
+    for name, seed in (("tactical_pistol", 601), ("smg", 602), ("pump_shotgun", 603), ("sniper_rifle", 604)):
+        make_gun_model_texture(os.path.join(ITEM_DIR, name + "_model.png"), GUN_MODEL_PALETTES[name], seed)
 
     make_gui()
     make_icon()

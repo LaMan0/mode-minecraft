@@ -63,6 +63,12 @@ entièrement synchronisés serveur/client, et le contenu de l'établi est sauveg
 Chaque arme possède sa propre entité projectile (`pistol_bullet`, `smg_bullet`, `shotgun_pellet`,
 `sniper_bullet`), son type de dégâts, sa vitesse, sa dispersion, son recul et ses sons.
 
+Chaque arme possède aussi un **modèle 3D** en cuboïdes, visible dans les mains en première et en
+troisième personne (main droite comme main gauche). Dans l'inventaire, au sol, dans les cadres et
+sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
+`assets/caliberforge/models/item/<arme>_in_hand.json` et leurs planches de matières dans
+`assets/caliberforge/textures/item/<arme>_model.png`.
+
 - **Rechargement** : touche `R` (configurable) ou `Maj + clic droit`. Le rechargement consomme les
   munitions correspondantes de l'inventaire. Un fusil de précision chargé tire lorsqu'on est
   accroupi (pour pouvoir viser au zoom et faire feu) ; utilisez `R`, ou `Maj + clic droit` chargeur
@@ -171,8 +177,9 @@ l'onglet **Actions** du dépôt : ouvrez le dernier workflow, puis téléchargez
 
 ### Textures
 
-Toutes les textures pixel art (blocs, objets, interface, icône) sont générées par le script
-`generate_textures.py`, qui n'utilise que la bibliothèque standard Python :
+Toutes les textures pixel art (blocs, objets, planches de matières des modèles 3D d'armes,
+interface, icône) sont générées par le script `generate_textures.py`, qui n'utilise que la
+bibliothèque standard Python :
 
 ```bash
 python generate_textures.py

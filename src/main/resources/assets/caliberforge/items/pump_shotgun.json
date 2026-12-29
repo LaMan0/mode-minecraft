@@ -1,6 +1,25 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "caliberforge:item/pump_shotgun"
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
+      {
+        "when": [
+          "gui",
+          "ground",
+          "fixed",
+          "on_shelf",
+          "head"
+        ],
+        "model": {
+          "type": "minecraft:model",
+          "model": "caliberforge:item/pump_shotgun"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "caliberforge:item/pump_shotgun_in_hand"
+    }
   }
 }

@@ -25,7 +25,8 @@ public final class ModNetworking {
 			InteractionHand hand = handFromId(payload.hand());
 			ItemStack stack = player.getItemInHand(hand);
 
-			if (stack.getItem() instanceof GunItem gun && gun.automatic()) {
+			if (stack.getItem() instanceof GunItem) {
+				// GunService.fire enforces the fire cooldown, the magazine and the reload state.
 				GunService.fire(player.level(), player, hand);
 			}
 		});

@@ -8,7 +8,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import com.laman0.caliberforge.CaliberForge;
 
 /**
- * Client to server request to fire the gun held in the given hand (used for automatic fire).
+ * Client to server request to fire the gun held in the given hand.
+ * The server checks the cooldown, the magazine and the reload state before firing.
  */
 public record FireGunPayload(int hand) implements CustomPacketPayload {
 	public static final int MAIN_HAND = 0;
