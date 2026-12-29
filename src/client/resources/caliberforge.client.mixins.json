@@ -3,7 +3,8 @@
 	"package": "com.laman0.caliberforge.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"AbstractClientPlayerMixin"
+		"AbstractClientPlayerMixin",
+		"LocalPlayerMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

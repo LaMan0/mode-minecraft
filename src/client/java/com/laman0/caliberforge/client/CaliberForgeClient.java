@@ -82,8 +82,7 @@ public final class CaliberForgeClient implements ClientModInitializer {
 			boolean triggerPulled = gun.automatic() ? attackDown || clickCount > 0 : clickCount > 0;
 
 			if (triggerPulled && !state.isReloading() && state.fireCooldown() <= 0) {
-				boolean aiming = client.options.keyUse.isDown() && !player.isUsingItem();
-				ClientPlayNetworking.send(new FireGunPayload(FireGunPayload.MAIN_HAND, aiming));
+				ClientPlayNetworking.send(new FireGunPayload(ZoomManager.isAiming(client, player, state)));
 			}
 		}
 
@@ -105,7 +104,7 @@ public final class CaliberForgeClient implements ClientModInitializer {
 				GunState state = stack.getOrDefault(ModComponents.GUN_STATE, GunState.full(gun.spec()));
 
 				if (!state.isReloading() && state.ammo() < gun.spec().magazineSize()) {
-					ClientPlayNetworking.send(new ReloadGunPayload(FireGunPayload.MAIN_HAND));
+					ClientPlayNetworking.send(new ReloadGunPayload());
 				}
 			}
 		}

@@ -10,12 +10,13 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import com.laman0.caliberforge.client.ZoomManager;
 
 /**
- * Applies the sniper scope zoom to the first-person field of view.
+ * Applies the aim zoom (right click held) to the first-person field of view. Every firearm has
+ * its own zoom factor, the sniper rifle having the strongest one.
  */
 @Mixin(AbstractClientPlayer.class)
 public abstract class AbstractClientPlayerMixin {
 	@Inject(method = "getFieldOfViewModifier", at = @At("RETURN"), cancellable = true)
-	private void caliberforge$applyScopeZoom(boolean firstPerson, float effectScale, CallbackInfoReturnable<Float> cir) {
+	private void caliberforge$applyAimZoom(boolean firstPerson, float effectScale, CallbackInfoReturnable<Float> cir) {
 		if (firstPerson) {
 			cir.setReturnValue(cir.getReturnValueF() * ZoomManager.fovMultiplier());
 		}

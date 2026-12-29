@@ -22,29 +22,23 @@ public final class ModNetworking {
 
 		ServerPlayNetworking.registerGlobalReceiver(FireGunPayload.TYPE, (payload, context) -> {
 			ServerPlayer player = context.player();
-			InteractionHand hand = handFromId(payload.hand());
-			ItemStack stack = player.getItemInHand(hand);
+			ItemStack stack = player.getItemInHand(InteractionHand.MAIN_HAND);
 
 			if (stack.getItem() instanceof GunItem) {
 				// GunService.fire enforces the fire cooldown, the magazine and the reload state.
-				GunService.fire(player.level(), player, hand, payload.aiming());
+				GunService.fire(player.level(), player, InteractionHand.MAIN_HAND, payload.aiming());
 			}
 		});
 
 		ServerPlayNetworking.registerGlobalReceiver(ReloadGunPayload.TYPE, (payload, context) -> {
 			ServerPlayer player = context.player();
-			InteractionHand hand = handFromId(payload.hand());
-			ItemStack stack = player.getItemInHand(hand);
+			ItemStack stack = player.getItemInHand(InteractionHand.MAIN_HAND);
 
 			if (stack.getItem() instanceof GunItem) {
-				GunService.startReload(player.level(), player, hand);
+				GunService.startReload(player.level(), player, InteractionHand.MAIN_HAND);
 			}
 		});
 
 		CaliberForge.LOGGER.info("Registered Caliber & Forge network payloads.");
-	}
-
-	private static InteractionHand handFromId(int id) {
-		return id == FireGunPayload.OFF_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
 	}
 }

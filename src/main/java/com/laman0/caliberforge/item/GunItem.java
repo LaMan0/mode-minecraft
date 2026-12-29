@@ -70,7 +70,8 @@ public abstract class GunItem extends Item {
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		// Right click is the aim input: swallow the click so it cannot fall through to off-hand items.
-		// Aiming and firing are read from the raw key state by the client tick handler.
+		// The client reads aiming in its tick handler and turns left clicks into fire requests in its
+		// pre-attack callback; a client mixin skips the hand dip vanilla normally plays on use.
 		return InteractionResult.SUCCESS;
 	}
 

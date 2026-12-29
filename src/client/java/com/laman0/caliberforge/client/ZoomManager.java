@@ -20,10 +20,15 @@ public final class ZoomManager {
 	private ZoomManager() {
 	}
 
+	/**
+	 * True while the player aims the gun: right click held, no screen open and not reloading.
+	 */
+	public static boolean isAiming(Minecraft client, LocalPlayer player, GunState state) {
+		return client.gui.screen() == null && !state.isReloading() && client.options.keyUse.isDown() && !player.isUsingItem();
+	}
+
 	public static void update(Minecraft client, LocalPlayer player, GunItem gun, GunState state) {
-		boolean holdingAim = client.options.keyUse.isDown() && !player.isUsingItem();
-		boolean active = holdingAim && !state.isReloading() && client.gui.screen() == null;
-		targetMultiplier = active ? gun.aimFovMultiplier() : 1.0F;
+		targetMultiplier = isAiming(client, player, state) ? gun.aimFovMultiplier() : 1.0F;
 	}
 
 	public static void setInactive() {
