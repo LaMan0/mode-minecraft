@@ -150,8 +150,8 @@ public final class CaliberForgeClient implements ClientModInitializer {
 		if (heldStack.getItem() instanceof GunItem gun) {
 			GunState state = heldStack.getOrDefault(ModComponents.GUN_STATE, GunState.full(gun.spec()));
 
-			if (gun.automatic() && triggerHandledThisPress && useDown && client.gui.screen() == null
-					&& !state.isReloading() && state.fireCooldown() <= 0) {
+			if (gun.automatic() && triggerHandledThisPress && useDown && !player.isShiftKeyDown()
+					&& client.gui.screen() == null && !state.isReloading() && state.fireCooldown() <= 0) {
 				ClientPlayNetworking.send(new FireGunPayload(FireGunPayload.MAIN_HAND));
 			}
 

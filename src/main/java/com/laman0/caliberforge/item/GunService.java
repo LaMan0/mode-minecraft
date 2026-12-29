@@ -8,7 +8,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.Vec3;
 
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -72,7 +71,7 @@ public final class GunService {
 		GunItem.spawnMuzzleEffects(level, spawnPosition, heavy);
 		level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), gun.fireSound(), SoundSource.PLAYERS, gun.fireVolume(), spec.soundPitch());
 		ServerPlayNetworking.send(player, new GunFeedbackPayload(spec.recoilDegrees()));
-		player.swing(hand, SwingAnimation.DEFAULT, true);
+		player.swing(hand, stack.getInteractAnimation(), true);
 		syncHeldItem(player);
 	}
 
