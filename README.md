@@ -70,7 +70,7 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
 `assets/caliberforge/textures/item/<arme>_model.png`.
 
 - **Visée** : maintenir le clic droit avec une arme en main épaule l'arme : le modèle 3D remonte
-  progressivement au centre de l'écran (pose épaulée, alignée sur le réticule) et redescend quand on
+  progressivement au centre de l'écran (pose épaulée, quasi centrée sur le réticule) et redescend quand on
   relâche. Le champ de vision se resserre (×0,85 pour le pistolet, la mitraillette et le fusil à
   pompe, ×0,55 pour le fusil de précision) et la dispersion du tir est divisée par deux.
 - **Tir** : clic gauche. Un clic = un tir pour le pistolet, le fusil à pompe et le fusil de

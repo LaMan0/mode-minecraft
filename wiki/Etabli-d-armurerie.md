@@ -8,10 +8,10 @@ seul endroit où l'on fabrique les **armes** ; il propose aussi des recettes de 
 
 | Ingrédient | Quantité |
 | --- | --- |
-| Lingot de fer | 4 |
-| Lingot de plomb | 4 |
+| Lingot de fer | 3 |
+| Lingot de plomb | 3 |
 | Établi (table de craft vanilla) | 1 |
-| Poudre à canon améliorée | 1 |
+| Poudre à canon améliorée | 2 |
 
 ```
 I L I
@@ -38,9 +38,10 @@ Bon à savoir :
 
 - Les recettes d'armurerie ne fonctionnent **que** sur l'établi, pas dans la table de craft
   standard.
-- Le contenu de la grille est **sauvegardé avec le monde** (il reste en place si vous fermez
-  l'interface ou quittez le monde).
-- En fermant l'interface, les ingrédients qui restent dans la grille vous sont rendus.
+- Le contenu de la grille est **sauvegardé avec le monde** tant que l'interface est ouverte
+  (déconnexion, sauvegarde de la partie, rechargement du chunk : rien n'est perdu).
+- En fermant l'interface, les ingrédients qui restent dans la grille vous sont rendus (dans votre
+  inventaire, ou déposés à vos pieds s'il est plein).
 - **Videz l'établi avant de le casser** : seul le bloc est récupéré quand on le détruit.
 
 ## Les recettes d'armurerie

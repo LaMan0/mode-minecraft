@@ -20,8 +20,8 @@ principale pour viser et tirer.
 Maintenir le clic droit épaule l'arme :
 
 - **Pose épaulée** : le modèle 3D de l'arme remonte progressivement du coin bas-droit (ou bas-gauche
-  pour un joueur gaucher) vers le **centre de l'écran**, aligné sur le réticule, puis redescend
-  quand vous relâchez le bouton.
+  pour un joueur gaucher) vers le **centre de l'écran**, juste sous le réticule (l'arme reste
+  légèrement décalée et inclinée pour rester lisible), puis redescend quand vous relâchez le bouton.
 - **Zoom du champ de vision** : ×0,85 pour le pistolet, la mitraillette et le fusil à pompe ;
   ×0,55 pour le fusil de précision.
 - **Dispersion divisée par deux** : 0,8° → 0,4° (pistolet), 2,5° → 1,25° (mitraillette),
