@@ -2,67 +2,67 @@
   "tactical_pistol.shoot": {
     "subtitle": "subtitles.caliberforge.tactical_pistol.shoot",
     "sounds": [
-      "tactical_pistol_shoot"
+      "caliberforge:tactical_pistol_shoot"
     ]
   },
   "smg.shoot": {
     "subtitle": "subtitles.caliberforge.smg.shoot",
     "sounds": [
-      "smg_shoot"
+      "caliberforge:smg_shoot"
     ]
   },
   "pump_shotgun.shoot": {
     "subtitle": "subtitles.caliberforge.pump_shotgun.shoot",
     "sounds": [
-      "pump_shotgun_shoot"
+      "caliberforge:pump_shotgun_shoot"
     ]
   },
   "sniper_rifle.shoot": {
     "subtitle": "subtitles.caliberforge.sniper_rifle.shoot",
     "sounds": [
-      "sniper_rifle_shoot"
+      "caliberforge:sniper_rifle_shoot"
     ]
   },
   "tactical_pistol.reload": {
     "subtitle": "subtitles.caliberforge.tactical_pistol.reload",
     "sounds": [
-      "tactical_pistol_reload"
+      "caliberforge:tactical_pistol_reload"
     ]
   },
   "smg.reload": {
     "subtitle": "subtitles.caliberforge.smg.reload",
     "sounds": [
-      "smg_reload"
+      "caliberforge:smg_reload"
     ]
   },
   "pump_shotgun.reload": {
     "subtitle": "subtitles.caliberforge.pump_shotgun.reload",
     "sounds": [
-      "pump_shotgun_reload"
+      "caliberforge:pump_shotgun_reload"
     ]
   },
   "sniper_rifle.reload": {
     "subtitle": "subtitles.caliberforge.sniper_rifle.reload",
     "sounds": [
-      "sniper_rifle_reload"
+      "caliberforge:sniper_rifle_reload"
     ]
   },
   "empty_click": {
     "subtitle": "subtitles.caliberforge.empty_click",
     "sounds": [
-      "empty_click"
+      "caliberforge:empty_click"
     ]
   },
   "reload_ready": {
     "subtitle": "subtitles.caliberforge.reload_ready",
     "sounds": [
-      "reload_ready"
+      "caliberforge:reload_ready"
     ]
   },
   "bullet_impact": {
     "subtitle": "subtitles.caliberforge.bullet_impact",
     "sounds": [
-      "bullet_impact"
+      "caliberforge:bullet_impact"
     ]
   }
 }

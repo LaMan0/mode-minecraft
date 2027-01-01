@@ -15,23 +15,27 @@ import com.laman0.caliberforge.CaliberForge;
 import com.laman0.caliberforge.item.SniperRifleItem;
 
 /**
- * Sniper scope view: while the player aims the sniper rifle (right click held), a circular scope
- * lens fades in over a black mask with a crosshair reticle, and the first-person rifle model is
- * hidden behind it. The reticle is centred exactly on the screen centre, where the bullets go.
+ * Sniper scope view: while the player aims the sniper rifle (right click held), the screen darkens
+ * to black, the first-person rifle is hidden, then a circular scope lens opens over a black mask
+ * with a crosshair reticle. The reticle is centred exactly on the screen centre, where the bullets
+ * go. The reverse happens when the aim is released: the lens closes to black before the rifle
+ * reappears.
  */
 public final class SniperScopeOverlay implements HudElement {
 	private static final Identifier TEXTURE = CaliberForge.id("textures/gui/sniper_scope.png");
 	private static final int TEXTURE_SIZE = 512;
-	/** Aim progress at which the scope lens starts to fade in. */
+	/** Aim progress at which the screen starts to darken towards the scope view. */
 	public static final float FADE_START = 0.45F;
-	/** Aim progress at which the first-person rifle is hidden behind the scope mask. */
-	public static final float GUN_HIDE_PROGRESS = 0.75F;
+	/** Aim progress at which the screen is fully dark and the rifle is hidden behind the scope. */
+	public static final float DARK_FULL = 0.72F;
 
 	/**
-	 * True when the sniper scope mask is opaque enough that the rifle model should be skipped.
+	 * True when the screen is dark enough (or the scope mask opaque enough) that the first-person
+	 * rifle model should be skipped. Mirrors {@link #extractRenderState}: when the HUD is hidden
+	 * (F1) there is no scope drawn, so the rifle stays visible.
 	 */
 	public static boolean hidesRifle(float aimProgress) {
-		return aimProgress >= GUN_HIDE_PROGRESS;
+		return aimProgress >= DARK_FULL && !Minecraft.getInstance().gui.hud.isHidden();
 	}
 
 	@Override
@@ -39,7 +43,7 @@ public final class SniperScopeOverlay implements HudElement {
 		Minecraft client = Minecraft.getInstance();
 		LocalPlayer player = client.player;
 
-		if (player == null || !client.options.getCameraType().isFirstPerson()) {
+		if (player == null || client.gui.hud.isHidden() || !client.options.getCameraType().isFirstPerson()) {
 			return;
 		}
 
@@ -53,29 +57,49 @@ public final class SniperScopeOverlay implements HudElement {
 			return;
 		}
 
-		float fade = Mth.clamp((progress - FADE_START) / (1.0F - FADE_START), 0.0F, 1.0F);
+		// Black veil: rises from FADE_START to DARK_FULL, where the screen is completely black and
+		// the rifle gets hidden, then recedes as the scope lens opens up to full aim progress.
+		float veil;
+
+		if (progress < DARK_FULL) {
+			veil = (progress - FADE_START) / (DARK_FULL - FADE_START);
+		} else {
+			veil = 1.0F - (progress - DARK_FULL) / (1.0F - DARK_FULL);
+		}
+
+		graphics.nextStratum();
+
+		if (progress >= DARK_FULL) {
+			drawScope(graphics);
+		}
+
+		veil = Mth.clamp(veil, 0.0F, 1.0F);
+
+		if (veil > 0.002F) {
+			graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), ((int) (veil * 255.0F)) << 24);
+		}
+	}
+
+	private static void drawScope(GuiGraphicsExtractor graphics) {
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();
 		int size = Math.min(width, height);
 		int left = (width - size) / 2;
 		int top = (height - size) / 2;
-		int maskColor = ((int) (fade * 255.0F)) << 24;
-
-		graphics.nextStratum();
+		int black = 0xFF000000;
 
 		if (left > 0) {
-			graphics.fill(0, 0, left, height, maskColor);
-			graphics.fill(left + size, 0, width, height, maskColor);
+			graphics.fill(0, 0, left, height, black);
+			graphics.fill(left + size, 0, width, height, black);
 		}
 
 		if (top > 0) {
-			graphics.fill(left, 0, left + size, top, maskColor);
-			graphics.fill(left, top + size, left + size, height, maskColor);
+			graphics.fill(left, 0, left + size, top, black);
+			graphics.fill(left, top + size, left + size, height, black);
 		}
 
-		int tint = ARGB.colorFromFloat(fade, 1.0F, 1.0F, 1.0F);
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, left, top, 0.0F, 0.0F, size, size, TEXTURE_SIZE, TEXTURE_SIZE, tint);
-		drawReticle(graphics, width / 2, height / 2, Math.round(size * 0.445F), maskColor, (maskColor & 0xFF000000) | 0x00EB2D28);
+		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, left, top, 0.0F, 0.0F, size, size, TEXTURE_SIZE, TEXTURE_SIZE, ARGB.color(255, 255, 255, 255));
+		drawReticle(graphics, width / 2, height / 2, Math.round(size * 0.445F), black, 0xFFEB2D28);
 	}
 
 	private static void drawReticle(GuiGraphicsExtractor graphics, int cx, int cy, int radius, int color, int dotColor) {

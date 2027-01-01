@@ -97,7 +97,13 @@ public final class CaliberForgeClient implements ClientModInitializer {
 			boolean triggerPulled = gun.automatic() ? attackDown || clickCount > 0 : clickCount > 0;
 
 			if (triggerPulled && !state.isReloading() && state.fireCooldown() <= 0) {
-				ClientPlayNetworking.send(new FireGunPayload(ZoomManager.isAiming(client, player, state)));
+				// Holding the trigger on an empty automatic gun with no spare rounds in the inventory
+				// must not resend a fire request every tick; a fresh click still reports the empty gun.
+				boolean heldOnEmpty = clickCount == 0 && state.ammo() <= 0 && GunHud.countReserve(player, spec.ammoType()) <= 0;
+
+				if (!heldOnEmpty) {
+					ClientPlayNetworking.send(new FireGunPayload(ZoomManager.isAiming(client, player, state)));
+				}
 			}
 		}
 

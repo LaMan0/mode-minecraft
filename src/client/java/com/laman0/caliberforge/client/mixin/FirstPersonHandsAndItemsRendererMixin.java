@@ -29,8 +29,8 @@ import com.laman0.caliberforge.item.SniperRifleItem;
  * <p>When the main hand holds a gun, the pose stack receives the gun's aim transform right before
  * the item model is submitted: the gun rises from the bottom corner to the centre of the screen,
  * level and with its sight on the crosshair, then lowers back when the aim progress eases to
- * zero. For the sniper rifle, once the scope mask is mostly opaque the whole arm and rifle render
- * is skipped (the scope overlay drawn by the HUD replaces it).</p>
+ * zero. For the sniper rifle, once the screen has darkened to the scope view the whole arm and
+ * rifle render is skipped (the scope overlay drawn by the HUD replaces it).</p>
  */
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class FirstPersonHandsAndItemsRendererMixin {

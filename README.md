@@ -213,6 +213,10 @@ Le script est déjà exécuté et les PNG sont présents dans
 `src/main/resources/assets/caliberforge/textures/`. Vous pouvez le relancer sans risque : il
 réécrit proprement les mêmes fichiers.
 
+Les sprites de particules (`textures/particle/`), la texture de la lunette de visée
+(`textures/gui/sniper_scope.png`) et les sons (`sounds/*.ogg`, Vorbis mono 44,1 kHz) sont fournis
+tels quels dans le dépôt : ils ne sont pas produits par `generate_textures.py`.
+
 ---
 
 ## Dépôt
