@@ -19,13 +19,14 @@ import com.laman0.caliberforge.item.SniperRifleItem;
  *
  * <p>The sniper scope view has its own 0..1 progress, stepped linearly over twelve ticks (about
  * 0.6 s), so opening and closing the scope are symmetric. From 0 to {@link #SCOPE_ALIGNED_AT}
- * (nine ticks, about 0.45 s) the modeled scope rises towards the eye: it grows and moves from the
- * lower corner of the screen to its centre. At {@link #SCOPE_ALIGNED_AT} the scope fills the
- * view, the lens post effect takes over the screen centre and the first-person rifle is hidden;
- * a bright lens glint grows over the three ticks before and fades over the three ticks after that
- * moment, hiding the switch between the two views. Closing runs the same steps in reverse. This
- * progress is independent of the faster pose easing, so the scope lifts off and settles back on
- * its own timing.</p>
+ * (nine ticks, about 0.45 s) the rifle's own modeled scope is brought up to the eye: the
+ * eyepiece on top of the rifle grows and comes to the centre of the screen until its lens fills
+ * the view, see {@link SniperScopeMotion}. At {@link #SCOPE_ALIGNED_AT} the lens view takes over
+ * and the first-person rifle is hidden; a bright lens glint grows over the three ticks before
+ * and fades over the three ticks after that moment, hiding the switch between the 3D scope and
+ * the lens view. Closing runs the same steps in reverse; the sniper stays shouldered until its
+ * scope has fully pulled back from the eye, and only then lowers. This progress is independent
+ * of the faster pose easing used by the other guns.</p>
  */
 public final class ZoomManager {
 	private static final float SMOOTHING = 0.35F;
@@ -56,8 +57,10 @@ public final class ZoomManager {
 
 	public static void update(Minecraft client, LocalPlayer player, GunItem gun, GunState state) {
 		boolean aiming = isAiming(client, player, state);
+		boolean sniperScopeBusy = gun instanceof SniperRifleItem && currentScopeAmount > 0.0F;
 		targetMultiplier = aiming ? gun.aimFovMultiplier() : 1.0F;
-		targetAimProgress = aiming ? 1.0F : 0.0F;
+		// The sniper stays shouldered while its scope is still coming off the eye, then lowers.
+		targetAimProgress = aiming || sniperScopeBusy ? 1.0F : 0.0F;
 		targetScopeAmount = aiming && gun instanceof SniperRifleItem ? 1.0F : 0.0F;
 	}
 
@@ -65,6 +68,10 @@ public final class ZoomManager {
 		targetMultiplier = 1.0F;
 		targetAimProgress = 0.0F;
 		targetScopeAmount = 0.0F;
+		// The scope belongs to the sniper rifle only: drop any scope view at once when it leaves
+		// the hand, so it cannot keep transforming the next weapon.
+		currentScopeAmount = 0.0F;
+		previousScopeAmount = 0.0F;
 	}
 
 	public static void tick() {
@@ -113,9 +120,9 @@ public final class ZoomManager {
 
 	/**
 	 * Sniper scope view progress for the current frame: 0 is closed, 1 is fully open. Below
-	 * {@link #SCOPE_ALIGNED_AT} the scope is still rising towards the eye; at
-	 * {@link #SCOPE_ALIGNED_AT} it fills the view and the lens view takes over; above it the lens
-	 * glint fades out.
+	 * {@link #SCOPE_ALIGNED_AT} the rifle's own scope is still coming up to the eye; at
+	 * {@link #SCOPE_ALIGNED_AT} its lens fills the view and the lens view takes over; above it the
+	 * lens glint fades out.
 	 */
 	public static float scopeAmount(float partialTicks) {
 		return Mth.clamp(Mth.lerp(partialTicks, previousScopeAmount, currentScopeAmount), 0.0F, 1.0F);

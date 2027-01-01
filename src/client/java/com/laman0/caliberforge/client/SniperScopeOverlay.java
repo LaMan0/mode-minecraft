@@ -1,7 +1,5 @@
 package com.laman0.caliberforge.client;
 
-import org.joml.Matrix3x2fStack;
-
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -18,59 +16,56 @@ import com.laman0.caliberforge.CaliberForge;
 import com.laman0.caliberforge.item.SniperRifleItem;
 
 /**
- * Sniper scope view. While the player aims the sniper rifle (right click held), the modeled scope
- * lifts off from the lower corner of the screen and comes up to the eye: it grows and moves to
- * the centre over about 0.45 s while its lens is filled with dark reflective glass. When it
- * reaches the eye, the scope fills the view, the first-person rifle is hidden and the lens post
- * effect ({@code assets/caliberforge/post_effect/sniper_scope.json} and
- * {@code shaders/post/sniper_scope.fsh}) takes over the screen centre: the world inside the lens
- * is magnified with barrel distortion, chromatic aberration, a cool glass tint and an inner rim
- * shadow, while the world around the scope stays visible, blurred and darkened. A bright lens
- * glint and a short pale glare grow over the last three ticks of the rise, peak at that exact
- * moment and fade over the next three ticks, covering the switch between the plain view and the
- * lens effect on opening and on closing. On release the same steps run in reverse, so the scope
- * pulls away from the eye and settles back towards the rifle instead of fading through black.
+ * Sniper scope view.
  *
- * <p>The lens itself is a real see-through window: the HUD overlay texture has a transparent hole
- * where the eyepiece is. The transparent hole radius is 0.335 of the texture size, the same value
- * as {@code LensRadius} in the post effect config and the shader's lens circle, so both circles
- * coincide when the scope is at the eye. The reticle and its red centre dot stay sharp in the
- * overlay, exactly on the screen centre where the bullets go.</p>
+ * <p>While the player aims the sniper rifle (right click held), the rifle itself comes up to the
+ * eye: its own modeled scope, the boxy gunmetal eyepiece with the square cyan lens that sits on
+ * top of the rifle in first person, is brought towards the camera by {@link SniperScopeMotion}
+ * while the rifle shoulders. The eyepiece grows from the small lens seen in the shouldered pose
+ * until the square lens covers two thirds of the screen height and the dark bell around it almost
+ * fills the view. At that point ({@link ZoomManager#SCOPE_ALIGNED_AT}) the first-person rifle is
+ * hidden, the lens post effect ({@code assets/caliberforge/post_effect/sniper_scope.json} and
+ * {@code shaders/post/sniper_scope.fsh}) takes over the screen centre, and this HUD element draws
+ * the same eyepiece at the eye, derived from the rifle model:
+ *
+ * <ul>
+ * <li>the bell's rear face as the square gunmetal frame, coloured from the model texture
+ * (rows 4-5 of {@code sniper_rifle_model.png}) so it matches the 3D scope;</li>
+ * <li>the square cyan lens plate of the model (rows 14-15) as blue glass in the four corners
+ * around the circular aperture, with a cool sheen and the tube's inner shadow;</li>
+ * <li>a slim retaining ring around the clear circular aperture, whose transparent centre lets the
+ * magnified, barrel-distorted and colour-fringed lens view show through;</li>
+ * <li>a reticle that matches the scope: etched duplex crosshair, holdover and windage ticks and
+ * an illuminated cyan centre dot in the lens's own cyan, exactly on the screen centre where the
+ * rifle fires.</li>
+ * </ul>
+ *
+ * <p>The world around the eyepiece stays visible, blurred and darkened by the post effect. A
+ * bright lens glint grows over the last three ticks of the rise, peaks at alignment and fades
+ * over the next three ticks, with a short pale screen glare, covering the switch between the
+ * approaching 3D scope and the lens view on opening and closing. On release the same steps run in
+ * reverse: the eyepiece pulls back from the eye, becomes the 3D scope of the rifle again, and the
+ * rifle then lowers.
  *
  * <p>This class also owns the HUD hook that hides the vanilla crosshair while the scope replaces
  * it, and tells the renderer when the scope post effect must be applied to the world.</p>
  */
 public final class SniperScopeOverlay implements HudElement {
+	/**
+	 * Eyepiece at the eye: square gunmetal bell frame, cyan lens plate and reticle, with a
+	 * transparent circular aperture of radius {@link SniperScopeMotion#LENS_FRACTION} at its
+	 * centre. Colours and proportions are taken from the scope of the rifle's 3D model
+	 * ({@code sniper_rifle_in_hand.json} and {@code sniper_rifle_model.png}).
+	 */
 	private static final Identifier TEXTURE = CaliberForge.id("textures/gui/sniper_scope.png");
-	private static final Identifier GLASS_TEXTURE = CaliberForge.id("textures/gui/sniper_scope_glass.png");
 	private static final Identifier GLINT_TEXTURE = CaliberForge.id("textures/gui/sniper_scope_glint.png");
 	/** Post effect that magnifies, distorts and tints the lens and blurs the view around it. */
 	public static final Identifier POST_EFFECT_ID = CaliberForge.id("sniper_scope");
 
 	/**
-	 * Radius of the transparent lens hole as a fraction of the texture side. Must stay equal to
-	 * {@code LensRadius} in the post effect config and the lens circle in the shader.
-	 */
-	private static final float LENS_FRACTION = 0.335F;
-	/** Scope size at the start of the rise, as a fraction of its final (aligned) size. */
-	private static final float APPROACH_SCALE = 0.40F;
-	/** Start offset of the scope centre from the screen centre, as a fraction of the scope square. */
-	private static final float APPROACH_OFFSET_X = 0.19F;
-	private static final float APPROACH_OFFSET_Y = 0.25F;
-	/** Tilt of the scope at the start of the rise, in radians. */
-	private static final float APPROACH_TILT = -0.22F;
-	/**
-	 * Scope progress over which the whole eyepiece fades in from nothing at the start of the rise
-	 * (and fades out over the same span at the end of the close), so it never pops in or out.
-	 */
-	private static final float APPEAR_RAMP = 0.20F;
-	/** Opacity of the dark glass inside the lens while the scope rises (start, then aligned). */
-	private static final float GLASS_ALPHA_LOW = 0.55F;
-	private static final float GLASS_ALPHA_HIGH = 0.92F;
-	/**
-	 * Half width of the lens glint around the alignment point, in scope progress: it grows over the
-	 * last three ticks of the rise, peaks exactly at alignment and fades over the next three ticks
-	 * (and runs the same way backwards when the scope closes).
+	 * Half width of the lens glint around the alignment point, in scope progress: it grows over
+	 * the last three ticks of the rise, peaks exactly at alignment and fades over the next three
+	 * ticks (and runs the same way backwards when the scope closes).
 	 */
 	private static final float GLINT_SPAN = 0.25F;
 	/** Peak opacity of the short screen-wide glare that covers the switch to the lens view. */
@@ -129,7 +124,8 @@ public final class SniperScopeOverlay implements HudElement {
 
 	/**
 	 * True when the first-person sniper rifle model must be skipped during the frame with the
-	 * given partial tick: the scope has reached the eye and taken over the screen.
+	 * given partial tick: the scope has reached the eye and the HUD eyepiece with the lens view
+	 * takes over at exactly the same size and place.
 	 */
 	public static boolean hidesRifle(float partialTicks) {
 		return isScopeView(partialTicks);
@@ -156,31 +152,20 @@ public final class SniperScopeOverlay implements HudElement {
 	}
 
 	/**
-	 * Draws the whole scope view for the current progress: the rising or settled eyepiece, the dark
-	 * glass inside its lens while it comes to the eye, the lens glint and the short screen glare at
-	 * the alignment moment.
+	 * Draws the HUD part of the scope view for the current progress. While the model's scope is
+	 * still coming up to the eye the 3D rifle itself is the eyepiece, so only the lens glint and
+	 * the screen glare are drawn. From alignment on, the eyepiece texture (derived from the rifle
+	 * model) is drawn centred over the lens post effect, with the glint fading out.
 	 */
 	private static void drawScopeView(GuiGraphicsExtractor graphics, float progress) {
 		int width = graphics.guiWidth();
 		int height = graphics.guiHeight();
 		int size = Math.min(width, height);
 		float aligned = ZoomManager.SCOPE_ALIGNED_AT;
-
-		// Rise curve: 0 when the scope starts lifting from the corner, 1 when it is at the eye.
-		float rise = Mth.clamp(progress / aligned, 0.0F, 1.0F);
-		float ease = rise * rise * (3.0F - 2.0F * rise);
-		float scale = Mth.lerp(ease, APPROACH_SCALE, 1.0F);
-		float offsetX = (1.0F - ease) * APPROACH_OFFSET_X * size;
-		float offsetY = (1.0F - ease) * APPROACH_OFFSET_Y * size;
-		float tilt = (1.0F - ease) * APPROACH_TILT;
-
-		// Fade the eyepiece in from nothing over the first part of the rise so it does not pop
-		// into view in the corner (and the same fade plays backwards at the very end).
-		float appear = Mth.clamp(progress / APPEAR_RAMP, 0.0F, 1.0F);
-		appear = appear * appear * (3.0F - 2.0F * appear);
+		boolean atEye = progress >= aligned;
 
 		// Lens glint: a symmetric flash centred on the alignment point, so the switch between the
-		// rising glass view and the magnified lens view (and the reverse) happens under full glare.
+		// approaching 3D scope and the lens view (and the reverse) happens under full glare.
 		float glint = 0.0F;
 		float glintDistance = Math.abs(progress - aligned) / GLINT_SPAN;
 
@@ -189,53 +174,62 @@ public final class SniperScopeOverlay implements HudElement {
 			glint = remaining * remaining;
 		}
 
-		Matrix3x2fStack pose = graphics.pose();
-		pose.pushMatrix();
-		pose.translate(width * 0.5F + offsetX, height * 0.5F + offsetY);
-		pose.rotate(tilt);
-		pose.scale(scale, scale);
-
-		int half = size / 2;
-		float lensRadius = size * LENS_FRACTION;
-
-		if (progress < aligned) {
-			// Dark reflective glass inside the lens while the scope comes up to the eye.
-			float glass = Mth.lerp(rise, GLASS_ALPHA_LOW, GLASS_ALPHA_HIGH) * appear;
-			drawCentered(graphics, GLASS_TEXTURE, lensRadius, glass);
+		if (atEye) {
+			// The rifle's own eyepiece at the eye: its bell frame, cyan glass and reticle, with a
+			// transparent circular centre where the magnified lens post effect shows through. It
+			// is the same size and place as the lens of the 3D model on the last approach frame.
+			// Blit coordinates are top-left based, so centre the square on the screen.
+			graphics.blit(
+					RenderPipelines.GUI_TEXTURED,
+					TEXTURE,
+					(width - size) / 2,
+					(height - size) / 2,
+					0.0F,
+					0.0F,
+					size,
+					size,
+					size,
+					size
+			);
 		}
 
-		// The modeled eyepiece: gasket, metal bezel, knurled rubber eyecup, glass sheen and
-		// reticle. Its centre is a transparent hole, and the area outside the housing is
-		// transparent too, so the glass (or the post effect lens) shows through and the world
-		// stays visible around the scope. Passing the blitted size as texture size makes the UVs
-		// span the whole texture, so the lens stays centred and exactly at its intended size.
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, -half, -half, 0.0F, 0.0F, size, size, size, size, size, size,
-				(alphaByte(appear) << 24) | 0xFFFFFF);
-
 		if (glint > 0.002F) {
-			drawCentered(graphics, GLINT_TEXTURE, lensRadius, glint * appear);
-		}
+			// While the 3D scope is still coming up, size the glint to the lens of the model as it
+			// appears on screen; at the eye it matches the circular aperture of the eyepiece.
+			float lensRadius = atEye
+					? SniperScopeMotion.LENS_FRACTION * size
+					: SniperScopeMotion.lensRadiusOfHeight(progress) * height;
+			drawCentered(graphics, GLINT_TEXTURE, lensRadius, glint);
 
-		pose.popMatrix();
-
-		if (glint > 0.002F) {
-			// Short pale glare over the whole screen: it masks the instant where the world view
-			// switches to the magnified, blurred lens view, like light catching the glass.
-			int alpha = alphaByte(glint * GLARE_ALPHA * appear);
+			// Short pale glare over the whole screen: it masks the instant where the 3D scope of
+			// the rifle is replaced by the eyepiece and lens view, like light catching the glass.
+			int alpha = alphaByte(glint * GLARE_ALPHA);
 			graphics.fill(0, 0, width, height, (alpha << 24) | 0xEAF4FF);
 		}
 	}
 
 	/**
-	 * Draws a square texture centred on the current drawing origin, with the given half-side (in
-	 * unscaled texture units) and opacity. The texture's RGB is multiplied by white, only its
-	 * alpha is scaled.
+	 * Draws a square texture centred on the screen, with the given half-side (in GUI pixels) and
+	 * opacity. The texture's RGB is multiplied by white, only its alpha is scaled.
 	 */
 	private static void drawCentered(GuiGraphicsExtractor graphics, Identifier texture, float halfSide, float opacity) {
 		int side = Math.max(1, Math.round(halfSide * 2.0F));
-		int offset = side / 2;
 		int color = (alphaByte(opacity) << 24) | 0xFFFFFF;
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, -offset, -offset, 0.0F, 0.0F, side, side, side, side, side, side, color);
+		graphics.blit(
+				RenderPipelines.GUI_TEXTURED,
+				texture,
+				(graphics.guiWidth() - side) / 2,
+				(graphics.guiHeight() - side) / 2,
+				0.0F,
+				0.0F,
+				side,
+				side,
+				side,
+				side,
+				side,
+				side,
+				color
+		);
 	}
 
 	private static int alphaByte(float alpha) {

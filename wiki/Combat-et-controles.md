@@ -26,14 +26,18 @@ Maintenir le clic droit épaule l'arme :
 - **Zoom du champ de vision** : ×0,85 pour le pistolet, la mitraillette et le fusil à pompe ;
   ×0,9 pour le fusil de précision (la lunette grossit ensuite le centre de la vue, soit ×0,4 au
   total à travers la lentille).
-- **Lunette de visée (fusil de précision)** : en visant, la lunette monte jusqu'à l'œil au lieu
-d'un fondu au noir : l'oculaire (bague métallique, œilleton en caoutchouc, verre sombre à reflets)
-  grossit et se déplace du coin bas de l'écran vers le centre en environ 0,45 s, puis devient le
-  viseur : réticule (croix fine, poteaux épais, graduations) et point rouge exactement au centre de
-  l'écran, là où partent les balles. Un bref éclat de verre masque le passage à la vue grossie. À
-  travers la lentille, la vue est grossie avec une déformation de barillet, de fines franges colorées
-  sur les bords et un bord de verre assombri ; autour de la lunette, le décor reste visible, flouté
-  et assombri. En relâchant le clic droit, la lunette redescend vers l'arme et le fusil réapparaît.
+- **Lunette de visée (fusil de précision)** : en visant, c'est la lunette du modèle 3D du fusil
+  lui-même qui monte jusqu'à l'œil, sans fondu au noir : l'oculaire carré en métal sombre et sa
+  lentille bleu cyan, posés sur le fusil, grandissent et avancent jusqu'au centre de l'écran en
+  environ 0,45 s. Quand la lentille occupe la vue, le fusil laisse place à cet oculaire à l'œil,
+  reproduit d'après le modèle (cadre carré gris, verre bleu dans les coins, ouverture ronde au
+  centre) : la vue y est grossie avec une déformation de barillet, de fines franges colorées sur
+  les bords et un bord assombri. Le réticule est gravé dans la lunette : croix fine, poteaux épais,
+  graduations de tir et de vent, et point central bleu clair exactement au centre de l'écran, là où
+  partent les balles. Un bref éclat de verre masque le passage du modèle 3D à la vue grossie. Le
+  décor autour de l'oculaire reste visible, flouté et assombri. En relâchant le clic droit, la
+  lunette se retire de l'œil, redevient celle du fusil 3D et le fusil redescend (il reste épaulé
+  tant que la lunette n'est pas revenue).
 - **Dispersion divisée par deux** : 0,8° → 0,4° (pistolet), 2,5° → 1,25° (mitraillette),
   cône de 8° → 4° (fusil à pompe), 0,05° → 0,025° (fusil de précision).
 - La visée s'interrompt toute seule si vous ouvrez un écran (inventaire, coffre…) ou pendant un

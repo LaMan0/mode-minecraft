@@ -17,6 +17,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 
+import com.laman0.caliberforge.client.SniperScopeMotion;
 import com.laman0.caliberforge.client.SniperScopeOverlay;
 import com.laman0.caliberforge.client.ZoomManager;
 import com.laman0.caliberforge.item.AimPose;
@@ -24,13 +25,18 @@ import com.laman0.caliberforge.item.GunItem;
 import com.laman0.caliberforge.item.SniperRifleItem;
 
 /**
- * Shouldered (ADS) pose of firearms in first person, plus hiding the sniper rifle behind its scope.
+ * Shouldered (ADS) pose of firearms in first person, the sniper scope approach, and hiding the
+ * sniper rifle once its scope is at the eye.
  *
  * <p>When the main hand holds a gun, the pose stack receives the gun's aim transform right before
  * the item model is submitted: the gun rises from the bottom corner to the centre of the screen,
  * level and with its sight on the crosshair, then lowers back when the aim progress eases to
- * zero. For the sniper rifle, once the screen has darkened to the scope view the whole arm and
- * rifle render is skipped (the scope overlay drawn by the HUD replaces it).</p>
+ * zero. For the sniper rifle, while its scope view opens, the same pose stack also brings the
+ * rifle's own modeled scope up to the eye: the rifle is scaled around the centre of the model's
+ * rear lens plate and pushed towards the camera along the view axis (see
+ * {@link SniperScopeMotion}), so the real eyepiece of the 3D model is what grows in front of the
+ * player. Once the lens has reached the eye the whole arm and rifle render is skipped and the HUD
+ * eyepiece of {@link SniperScopeOverlay} takes over at the same size and place.</p>
  */
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class FirstPersonHandsAndItemsRendererMixin {
@@ -104,10 +110,32 @@ public abstract class FirstPersonHandsAndItemsRendererMixin {
 			return;
 		}
 
-		AimPose pose = gun.aimPose(avatar.mainArm == HumanoidArm.LEFT);
+		boolean leftArm = avatar.mainArm == HumanoidArm.LEFT;
+		AimPose pose = gun.aimPose(leftArm);
 		AIM_ROTATION.set(pose.rotationX(), pose.rotationY(), pose.rotationZ(), pose.rotationW()).normalize();
 		AIM_ROTATION.slerp(IDENTITY, 1.0F - progress);
-		poseStack.translate(pose.offsetX() * progress, pose.offsetY() * progress, pose.offsetZ() * progress);
+
+		// Sniper scope view: push the rifle's own scope towards the eye along the view axis and
+		// grow it around the centre of the model's lens plate (identity while the scope is closed).
+		float scopeScale = 1.0F;
+		float scopeAdvance = 0.0F;
+
+		if (gun instanceof SniperRifleItem) {
+			float scopeAmount = ZoomManager.scopeAmount(partialTicks);
+
+			if (scopeAmount > 0.0F) {
+				SniperScopeMotion.Pose scope = SniperScopeMotion.pose(scopeAmount);
+				scopeScale = scope.scale();
+				scopeAdvance = scope.advanceZ();
+			}
+		}
+
+		poseStack.translate(
+				pose.offsetX() * progress,
+				pose.offsetY() * progress,
+				pose.offsetZ() * progress + scopeAdvance
+		);
 		poseStack.rotate(AIM_ROTATION);
+		SniperScopeMotion.scaleAroundLens(poseStack, scopeScale, leftArm);
 	}
 }

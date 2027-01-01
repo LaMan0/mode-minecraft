@@ -5,8 +5,10 @@
 // the smallest screen side) the world is magnified, bent by a barrel distortion and split into
 // slightly shifted red/green/blue samples (chromatic aberration), then tinted like coated glass.
 // Outside the lens the world stays visible but out of focus (disc blur), desaturated and darker,
-// so the player sees around the scope. The modeled eyepiece and the reticle are drawn afterwards
-// by the HUD overlay, whose transparent centre lets this lens image show through.
+// so the player sees around the scope. The rifle's own boxy eyepiece (square gunmetal frame, cyan
+// glass corners, retaining ring and reticle) is drawn afterwards by the HUD overlay; its
+// transparent circular centre, of radius LensRadius times the smallest screen side, lets this
+// lens image show through.
 
 uniform sampler2D InSampler;
 

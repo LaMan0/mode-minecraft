@@ -114,7 +114,7 @@
   "book.caliberforge.guide.p17.title": "Fusil de précision",
   "book.caliberforge.guide.p17.body": "24 dégâts, chargeur 4, cadence 1,75 s, rechargement 3,2 s, recul 4°, visée x0,4. Balles lourdes. Ignore armures et protections.\n\nÉtabli :\nT T T\nL T T\nL G L\nT = titane, L = plomb,\nG = poudre améliorée.",
   "book.caliberforge.guide.p18.title": "La lunette",
-  "book.caliberforge.guide.p18.body": "Maintiens le clic droit : la lunette se rapproche de l'œil et devient le viseur (réticule et point rouge au centre). Le décor autour reste visible, flou et assombri.\n\nRelâche le clic droit pour la baisser.",
+  "book.caliberforge.guide.p18.body": "Maintiens clic droit : la lunette du fusil monte à l'œil et devient le viseur : cadre carré gris, verre bleu, vue grossie ronde au centre, réticule noir, point bleu clair. Le décor autour reste flou et assombri.\n\nRelâche clic droit pour la baisser.",
   "book.caliberforge.guide.p19.title": "Tirer et viser",
   "book.caliberforge.guide.p19.body": "Clic gauche : un clic = un tir. Maintiens pour la mitraillette.\nClic droit maintenu : viser, dispersion divisée par deux.\nR : recharger.\nLe recul monte au tir puis redescend seul.",
   "book.caliberforge.guide.p20.title": "Affichage",

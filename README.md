@@ -78,15 +78,19 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
   quand on relâche. Le champ de vision se resserre légèrement (×0,85 pour le pistolet, la
   mitraillette et le fusil à pompe, ×0,9 pour le fusil de précision) et la dispersion du tir est
   divisée par deux.
-- **Lunette de visée** : avec le fusil de précision, maintenir le clic droit fait monter la
-  lunette vers l'œil : l'oculaire (bague métallique, œilleton en caoutchouc, verre sombre à reflets)
-  grossit et se déplace depuis le coin bas de l'écran jusqu'au centre en environ 0,45 s, puis devient
-  le viseur : réticule (croix fine, poteaux épais, graduations) et point rouge exactement au centre,
-  là où partent les balles. Un bref éclat de verre accompagne le passage à la vue grossie. La vue à
-  travers la lentille est grossie (zoom ×0,4 au total) avec une déformation de barillet sur les
-  bords, de fines franges colorées et un bord de verre assombri ; autour de la lunette, le décor
-  reste visible, flouté et assombri. Relâcher le clic droit fait redescendre la lunette vers l'arme.
-  Le réticule du jeu est masqué pendant la visée.
+- **Lunette de visée** : avec le fusil de précision, maintenir le clic droit fait monter à l'œil
+  **la lunette du modèle 3D de l'arme elle-même** : l'oculaire carré en métal sombre et sa lentille
+  bleu cyan, posés sur le fusil, grandissent et avancent jusqu'au centre de l'écran en environ
+  0,45 s (le fusil reste épaulé tant que la lunette n'est pas revenue). Quand la lentille occupe la
+  vue, le fusil est remplacé par l'oculaire à l'œil, reproduit d'après le modèle (même cadre carré
+  gris, même verre bleu dans les coins, ouverture ronde au centre) : la vue y est grossie (zoom
+  ×0,4 au total) avec une déformation de barillet, de fines franges colorées sur les bords et un
+  bord assombri, et le réticule est gravé dans la lunette : croix fine, poteaux épais, graduations
+  de tir et de vent, et point central bleu clair lumineux exactement au centre de l'écran, là où
+  partent les balles. Un bref éclat de verre masque le passage du modèle 3D à la vue grossie. Le
+  décor autour de l'oculaire reste visible, flouté et assombri. En relâchant le clic droit, la
+  lunette se retire de l'œil, redevient celle du fusil 3D, puis le fusil redescend. Le réticule du
+  jeu est masqué pendant la visée.
 - **Tir** : clic gauche. Un clic = un tir pour le pistolet, le fusil à pompe et le fusil de
   précision ; maintenir le clic gauche pour la mitraillette. Avec une arme en main, le clic gauche
   ne frappe pas et ne casse pas les blocs. On peut viser (clic droit) et tirer (clic gauche) en
@@ -104,8 +108,8 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
   un clic à vide, un clic d'arme prête et un son d'impact de balle), petites étincelles et poussière
   aux points d'impact.
 - **Fusil de précision** : les dégâts ignorent les armures et les enchantements de protection ; en
-  visant (clic droit maintenu), la lunette de visée grossit la vue à travers sa lentille (×0,4 au
-  total) tout en laissant voir le décor autour.
+  visant (clic droit maintenu), la lunette du fusil monte jusqu'à l'œil, devient le viseur et
+  grossit la vue à travers sa lentille (×0,4 au total) tout en laissant voir le décor autour.
 
 ### Guide de l'armurier
 
@@ -232,17 +236,23 @@ Le script est déjà exécuté et les PNG sont présents dans
 réécrit proprement les mêmes fichiers.
 
 Les sprites de particules (`textures/particle/`), les textures de la lunette de visée
-(`textures/gui/sniper_scope.png`, `sniper_scope_glass.png` et `sniper_scope_glint.png`), les
-textures des tracantes (`textures/entity/bullet_glow.png` et `bullet_tracer.png`), l'icône du guide
-(`textures/item/guide_book.png`) et les sons (`sounds/*.ogg`, Vorbis mono 44,1 kHz) sont fournis
-tels quels dans le dépôt : ils ne sont pas produits par `generate_textures.py`.
+(`textures/gui/sniper_scope.png` pour l'oculaire à l'œil et `sniper_scope_glint.png` pour l'éclat
+de verre), les textures des tracantes (`textures/entity/bullet_glow.png` et `bullet_tracer.png`),
+l'icône du guide (`textures/item/guide_book.png`) et les sons (`sounds/*.ogg`, Vorbis mono
+44,1 kHz) sont fournis tels quels dans le dépôt : ils ne sont pas produits par
+`generate_textures.py`. L'oculaire de `sniper_scope.png` est reproduit d'après la lunette du modèle
+3D du fusil (`models/item/sniper_rifle_in_hand.json` et les lignes 4-5 et 14-15 de
+`textures/item/sniper_rifle_model.png`) : cadre carré en métal sombre, verre bleu cyan dans les
+coins et ouverture ronde centrale, avec le réticule (croix, poteaux, graduations, point bleu clair).
 
 L'effet de la lentille de la lunette est un effet de post-traitement du jeu : sa configuration est
 dans `assets/caliberforge/post_effect/sniper_scope.json` et son shader dans
 `assets/caliberforge/shaders/post/sniper_scope.fsh` (grossissement, déformation, franges colorées
-et flou du décor autour de la lunette). La découpe transparente au centre de `sniper_scope.png`
-fait 0,335 de la largeur de la texture, comme `LensRadius` dans le fichier de l'effet : les deux
-cercles doivent rester identiques.
+et flou du décor autour de la lunette). La découpe circulaire transparente au centre de
+`sniper_scope.png` a un rayon de 0,335 de la largeur de la texture, comme `LensRadius` dans le
+fichier de l'effet : les deux cercles doivent rester identiques. Pendant la montée, c'est le
+modèle 3D du fusil qui approche de l'œil (`SniperScopeMotion`), et la lentille du modèle arrive
+exactement à la taille et à la place de cette ouverture.
 
 ---
 

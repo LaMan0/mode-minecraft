@@ -114,7 +114,7 @@
   "book.caliberforge.guide.p17.title": "Sniper rifle",
   "book.caliberforge.guide.p17.body": "24 damage, magazine 4, fire rate 1.75 s, reload 3.2 s, recoil 4°, zoom x0.4. Heavy rounds. Ignores armour and protection.\n\nBench:\nT T T\nL T T\nL G L\nT = titanium, L = lead,\nG = enhanced powder.",
   "book.caliberforge.guide.p18.title": "The scope",
-  "book.caliberforge.guide.p18.body": "Hold right click: the scope comes up to your eye and becomes the sight (reticle and red dot at the centre). The world around stays visible, blurred and darkened.\n\nRelease right click to lower it.",
+  "book.caliberforge.guide.p18.body": "Hold right click: the rifle's scope comes to your eye as the sight: square grey frame, blue glass, round magnified view, black reticle, light blue dot. Around it stays blurred and darkened.\n\nRelease right click to lower.",
   "book.caliberforge.guide.p19.title": "Firing and aiming",
   "book.caliberforge.guide.p19.body": "Left click: one click = one shot. Hold for the SMG.\nHold right click: aim, spread is halved.\nR: reload.\nRecoil climbs on shots and settles back by itself.",
   "book.caliberforge.guide.p20.title": "HUD and reloading",

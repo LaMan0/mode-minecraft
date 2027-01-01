@@ -120,10 +120,13 @@ plombs sur une cible proche.
 ## Fusil de précision
 
 L'arme la plus puissante : **24 dégâts** par balle, des projectiles très rapides (tracante bleu
-blanc) et une **lunette de visée** : en visant, l'oculaire (bague métallique, œilleton en
-caoutchouc, verre sombre à reflets) monte depuis le coin de l'écran jusqu'à l'œil et devient le
-viseur. La lentille grossit alors la vue (×0,4 au total) avec une déformation de barillet et de
-fines franges colorées, tandis que le décor autour de la lunette reste visible, flouté et assombri.
+blanc) et une **lunette de visée** : en visant, la lunette du modèle 3D du fusil (oculaire carré en
+métal sombre, lentille bleu cyan) quitte la pose épaulée, grandit et avance jusqu'à l'œil en
+environ 0,45 s. Elle devient alors le viseur : même cadre carré gris, même verre bleu dans les
+coins et ouverture ronde au centre où la vue est grossie (×0,4 au total) avec une déformation de
+barillet et de fines franges colorées ; le réticule est gravé dans la lunette (croix fine, poteaux
+épais, graduations de tir et de vent, point central bleu clair) et le décor autour de l'oculaire
+reste visible, flouté et assombri.
 
 | Caractéristique | Valeur |
 | --- | --- |
@@ -136,7 +139,7 @@ fines franges colorées, tandis que le décor autour de la lunette reste visible
 | Dispersion | 0,05° (quasi nulle) |
 | Recul | 4,0° (la vue monte au tir puis redescend d'elle-même) |
 | Zoom en visée | ×0,4 à travers la lentille (le plus fort du mod), ou ×0,9 pour le décor autour |
-| Particularités | Les dégâts **ignorent les armures** et les **enchantements de protection** ; en visée, la lunette monte jusqu'à l'œil puis remplace le fusil (réticule et point rouge au centre de l'écran, décor visible autour) |
+| Particularités | Les dégâts **ignorent les armures** et les **enchantements de protection** ; en visée, la lunette du modèle 3D du fusil monte jusqu'à l'œil puis devient le viseur (cadre carré gris, verre bleu, vue ronde grossie, réticule et point bleu clair au centre, décor visible autour) |
 
 **Craft — établi d'armurerie :**
 
