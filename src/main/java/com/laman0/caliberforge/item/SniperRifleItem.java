@@ -75,7 +75,7 @@ public final class SniperRifleItem extends GunItem {
 
 	@Override
 	public int muzzleSmokeCount() {
-		return 3;
+		return 2;
 	}
 
 	@Override

@@ -34,6 +34,10 @@ import com.laman0.caliberforge.item.SniperRifleItem;
  */
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 public abstract class FirstPersonHandsAndItemsRendererMixin {
+	// Scratch quaternions reused every frame to avoid allocating while aiming.
+	private static final Quaternionf IDENTITY = new Quaternionf();
+	private static final Quaternionf AIM_ROTATION = new Quaternionf();
+
 	/**
 	 * Hides the first-person arm and sniper rifle once the scope view has taken over. Cancelling
 	 * at the head of the method is safe because nothing has been pushed onto the pose stack yet.
@@ -57,7 +61,7 @@ public abstract class FirstPersonHandsAndItemsRendererMixin {
 			return;
 		}
 
-		if (SniperScopeOverlay.hidesRifle(ZoomManager.aimProgress(partialTicks))) {
+		if (SniperScopeOverlay.hidesRifle(partialTicks)) {
 			ci.cancel();
 		}
 	}
@@ -101,10 +105,9 @@ public abstract class FirstPersonHandsAndItemsRendererMixin {
 		}
 
 		AimPose pose = gun.aimPose(avatar.mainArm == HumanoidArm.LEFT);
-		Quaternionf rotation = new Quaternionf(pose.rotationX(), pose.rotationY(), pose.rotationZ(), pose.rotationW());
-		rotation.normalize();
-		rotation.slerp(new Quaternionf(0.0F, 0.0F, 0.0F, 1.0F), 1.0F - progress);
+		AIM_ROTATION.set(pose.rotationX(), pose.rotationY(), pose.rotationZ(), pose.rotationW()).normalize();
+		AIM_ROTATION.slerp(IDENTITY, 1.0F - progress);
 		poseStack.translate(pose.offsetX() * progress, pose.offsetY() * progress, pose.offsetZ() * progress);
-		poseStack.rotate(rotation);
+		poseStack.rotate(AIM_ROTATION);
 	}
 }

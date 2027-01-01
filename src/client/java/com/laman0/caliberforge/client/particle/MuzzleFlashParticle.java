@@ -42,12 +42,6 @@ public final class MuzzleFlashParticle extends SingleQuadParticle {
 		return SingleQuadParticle.Layer.TRANSLUCENT;
 	}
 
-	@Override
-	public void tick() {
-		this.oRoll = this.roll;
-		super.tick();
-	}
-
 	public static final class Provider implements ParticleProvider<SimpleParticleType> {
 		private final SpriteSet sprites;
 

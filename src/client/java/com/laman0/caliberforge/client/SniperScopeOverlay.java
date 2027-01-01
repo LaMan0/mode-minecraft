@@ -6,52 +6,89 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 
 import com.laman0.caliberforge.CaliberForge;
 import com.laman0.caliberforge.item.SniperRifleItem;
 
 /**
  * Sniper scope view: while the player aims the sniper rifle (right click held), the screen darkens
- * to black, the first-person rifle is hidden, then a circular scope lens opens over a black mask
- * with a crosshair reticle. The reticle is centred exactly on the screen centre, where the bullets
- * go. The reverse happens when the aim is released: the lens closes to black before the rifle
- * reappears.
+ * to black, the first-person rifle is hidden, then a circular scope lens opens over a black mask.
+ * The circular mask, the crosshair reticle and its red centre dot are baked into a single texture
+ * that is mapped onto a square centred on the screen, so the lens and the red dot sit exactly on
+ * the screen centre, where the bullets go. The reverse happens when the aim is released: the lens
+ * closes to black before the rifle reappears.
+ *
+ * <p>This class also owns the two HUD hooks tied to the scope: the overlay element itself and
+ * hiding the vanilla crosshair while the scope reticle replaces it.</p>
  */
 public final class SniperScopeOverlay implements HudElement {
 	private static final Identifier TEXTURE = CaliberForge.id("textures/gui/sniper_scope.png");
-	private static final int TEXTURE_SIZE = 512;
+	private static final int BLACK = 0xFF000000;
 	/** Aim progress at which the screen starts to darken towards the scope view. */
 	public static final float FADE_START = 0.45F;
 	/** Aim progress at which the screen is fully dark and the rifle is hidden behind the scope. */
 	public static final float DARK_FULL = 0.72F;
 
 	/**
-	 * True when the screen is dark enough (or the scope mask opaque enough) that the first-person
-	 * rifle model should be skipped. Mirrors {@link #extractRenderState}: when the HUD is hidden
-	 * (F1) there is no scope drawn, so the rifle stays visible.
+	 * Registers the scope overlay after the held item tooltip and hides the vanilla crosshair
+	 * while the scope is on screen.
 	 */
-	public static boolean hidesRifle(float aimProgress) {
-		return aimProgress >= DARK_FULL && !Minecraft.getInstance().gui.hud.isHidden();
+	public static void register() {
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HELD_ITEM_TOOLTIP, CaliberForge.id("sniper_scope"), new SniperScopeOverlay());
+		HudElementRegistry.replaceElement(VanillaHudElements.CROSSHAIR, original -> (graphics, deltaTracker) -> {
+			if (!isActive(deltaTracker)) {
+				original.extractRenderState(graphics, deltaTracker);
+			}
+		});
+	}
+
+	/**
+	 * Single eligibility check of the scope view: a player is in game, the HUD is not hidden (F1),
+	 * the camera is in first person and the main hand holds the sniper rifle. Used by the overlay,
+	 * the crosshair hiding and the first-person rifle hiding so they cannot diverge.
+	 */
+	private static boolean scopeEquipped(Minecraft client) {
+		LocalPlayer player = client.player;
+		return player != null
+				&& !client.gui.hud.isHidden()
+				&& client.options.getCameraType().isFirstPerson()
+				&& player.getMainHandItem().getItem() instanceof SniperRifleItem;
+	}
+
+	/**
+	 * Current aim progress of the scope view, or a negative value when the scope must not be
+	 * drawn.
+	 */
+	private static float activeProgress(Minecraft client, DeltaTracker deltaTracker) {
+		return scopeEquipped(client) ? ZoomManager.aimProgress(deltaTracker.getGameTimeDeltaPartialTick(false)) : -1.0F;
+	}
+
+	/**
+	 * True while the scope overlay is on screen (aim progress past the start of the fade). While
+	 * it is active the vanilla crosshair is hidden so only the scope reticle marks the aim point.
+	 */
+	private static boolean isActive(DeltaTracker deltaTracker) {
+		return activeProgress(Minecraft.getInstance(), deltaTracker) > FADE_START;
+	}
+
+	/**
+	 * True when the first-person sniper rifle model should be skipped during the frame with the
+	 * given partial tick: the screen is dark enough for the scope view and the scope is actually
+	 * shown (not when the HUD is hidden with F1).
+	 */
+	public static boolean hidesRifle(float partialTicks) {
+		Minecraft client = Minecraft.getInstance();
+		return scopeEquipped(client) && ZoomManager.aimProgress(partialTicks) >= DARK_FULL;
 	}
 
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
-		Minecraft client = Minecraft.getInstance();
-		LocalPlayer player = client.player;
-
-		if (player == null || client.gui.hud.isHidden() || !client.options.getCameraType().isFirstPerson()) {
-			return;
-		}
-
-		if (!(player.getMainHandItem().getItem() instanceof SniperRifleItem)) {
-			return;
-		}
-
-		float progress = ZoomManager.aimProgress(deltaTracker.getGameTimeDeltaPartialTick(false));
+		float progress = activeProgress(Minecraft.getInstance(), deltaTracker);
 
 		if (progress <= FADE_START) {
 			return;
@@ -86,42 +123,20 @@ public final class SniperScopeOverlay implements HudElement {
 		int size = Math.min(width, height);
 		int left = (width - size) / 2;
 		int top = (height - size) / 2;
-		int black = 0xFF000000;
 
 		if (left > 0) {
-			graphics.fill(0, 0, left, height, black);
-			graphics.fill(left + size, 0, width, height, black);
+			graphics.fill(0, 0, left, height, BLACK);
+			graphics.fill(left + size, 0, width, height, BLACK);
 		}
 
 		if (top > 0) {
-			graphics.fill(left, 0, left + size, top, black);
-			graphics.fill(left, top + size, left + size, height, black);
+			graphics.fill(left, 0, left + size, top, BLACK);
+			graphics.fill(left, top + size, left + size, height, BLACK);
 		}
 
-		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, left, top, 0.0F, 0.0F, size, size, TEXTURE_SIZE, TEXTURE_SIZE, ARGB.color(255, 255, 255, 255));
-		drawReticle(graphics, width / 2, height / 2, Math.round(size * 0.445F), black, 0xFFEB2D28);
-	}
-
-	private static void drawReticle(GuiGraphicsExtractor graphics, int cx, int cy, int radius, int color, int dotColor) {
-		int gap = Math.max(3, radius / 22);
-		int thinReach = Math.round(radius * 0.88F);
-		int postStart = Math.round(radius * 0.55F);
-
-		// Thin cross around the centre with a small opening for the dot.
-		graphics.fill(cx - thinReach, cy - 1, cx - gap, cy, color);
-		graphics.fill(cx + gap + 1, cy - 1, cx + thinReach + 1, cy, color);
-		graphics.fill(cx - 1, cy - thinReach, cx, cy - gap, color);
-		graphics.fill(cx - 1, cy + gap + 1, cx, cy + thinReach + 1, color);
-		// Thick duplex posts on the three outer branches.
-		graphics.fill(cx - radius + 4, cy - 2, cx - postStart, cy + 1, color);
-		graphics.fill(cx + postStart, cy - 2, cx + radius - 4, cy + 1, color);
-		graphics.fill(cx - 2, cy + postStart, cx + 1, cy + radius - 6, color);
-		// Holdover ticks below the centre.
-		for (int i = 1; i <= 3; i++) {
-			int y = cy + Math.round(radius * 0.12F * i);
-			graphics.fill(cx - 3, y, cx + 4, y + 1, color);
-		}
-		// Red centre dot on the exact screen centre.
-		graphics.fill(cx - 1, cy - 1, cx + 1, cy + 1, dotColor);
+		// The lens mask, reticle and red dot are baked into the texture. Passing the blitted size
+		// as texture size (the same way the vanilla spyglass overlay blits its mask) makes the UVs
+		// span the whole texture, so the lens is drawn centred and exactly at its intended size.
+		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, left, top, 0.0F, 0.0F, size, size, size, size);
 	}
 }

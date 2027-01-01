@@ -73,7 +73,7 @@ public final class PumpShotgunItem extends GunItem {
 
 	@Override
 	public int muzzleSmokeCount() {
-		return 4;
+		return 3;
 	}
 
 	@Override

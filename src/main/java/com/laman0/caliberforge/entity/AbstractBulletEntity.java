@@ -91,7 +91,7 @@ public abstract class AbstractBulletEntity extends ThrowableItemProjectile {
 			}
 
 			Vec3 hitPosition = hitResult.getLocation();
-			serverLevel.sendParticles(ModParticles.IMPACT_SPARK, hitPosition.x, hitPosition.y, hitPosition.z, 4, 0.06, 0.06, 0.06, 0.08);
+			serverLevel.sendParticles(ModParticles.IMPACT_SPARK, hitPosition.x, hitPosition.y, hitPosition.z, 2, 0.06, 0.06, 0.06, 0.08);
 		}
 	}
 
@@ -101,8 +101,8 @@ public abstract class AbstractBulletEntity extends ThrowableItemProjectile {
 
 		if (this.level() instanceof ServerLevel serverLevel) {
 			Vec3 hitPosition = hitResult.getLocation();
-			serverLevel.sendParticles(ModParticles.IMPACT_SPARK, hitPosition.x, hitPosition.y, hitPosition.z, 3, 0.04, 0.04, 0.04, 0.07);
-			serverLevel.sendParticles(ModParticles.IMPACT_DUST, hitPosition.x, hitPosition.y, hitPosition.z, 3, 0.05, 0.05, 0.05, 0.012);
+			serverLevel.sendParticles(ModParticles.IMPACT_SPARK, hitPosition.x, hitPosition.y, hitPosition.z, 2, 0.04, 0.04, 0.04, 0.07);
+			serverLevel.sendParticles(ModParticles.IMPACT_DUST, hitPosition.x, hitPosition.y, hitPosition.z, 2, 0.05, 0.05, 0.05, 0.012);
 			serverLevel.playSound(null, hitPosition.x, hitPosition.y, hitPosition.z, ModSounds.BULLET_IMPACT, SoundSource.PLAYERS, 0.3F,
 					0.92F + serverLevel.getRandom().nextFloat() * 0.16F);
 		}

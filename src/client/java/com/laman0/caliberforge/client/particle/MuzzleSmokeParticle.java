@@ -35,7 +35,7 @@ public final class MuzzleSmokeParticle extends SingleQuadParticle {
 		this.xd = xa * 0.3 + (this.random.nextDouble() - 0.5) * 0.012;
 		this.yd = ya * 0.3 + 0.012 + this.random.nextDouble() * 0.01;
 		this.zd = za * 0.3 + (this.random.nextDouble() - 0.5) * 0.012;
-		this.lifetime = 7 + this.random.nextInt(5);
+		this.lifetime = 6 + this.random.nextInt(4);
 		this.startSize = 0.03F + this.random.nextFloat() * 0.02F;
 		this.baseAlpha = 0.45F + this.random.nextFloat() * 0.2F;
 		float shade = 0.55F + this.random.nextFloat() * 0.2F;

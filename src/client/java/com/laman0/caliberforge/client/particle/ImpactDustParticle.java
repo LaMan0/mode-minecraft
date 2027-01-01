@@ -34,7 +34,7 @@ public final class ImpactDustParticle extends SingleQuadParticle {
 		this.xd = xa * 0.5 + (this.random.nextDouble() - 0.5) * 0.02;
 		this.yd = ya * 0.5 + this.random.nextDouble() * 0.015;
 		this.zd = za * 0.5 + (this.random.nextDouble() - 0.5) * 0.02;
-		this.lifetime = 6 + this.random.nextInt(4);
+		this.lifetime = 5 + this.random.nextInt(3);
 		this.startSize = 0.022F + this.random.nextFloat() * 0.016F;
 		this.baseAlpha = 0.35F + this.random.nextFloat() * 0.15F;
 		float shade = 0.62F + this.random.nextFloat() * 0.18F;

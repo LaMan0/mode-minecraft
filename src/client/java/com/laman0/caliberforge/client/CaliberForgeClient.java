@@ -16,8 +16,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
 
 import com.laman0.caliberforge.CaliberForge;
@@ -70,7 +68,7 @@ public final class CaliberForgeClient implements ClientModInitializer {
 		registry.register(ModParticles.MUZZLE_SMOKE, MuzzleSmokeParticle.Provider::new);
 		registry.register(ModParticles.IMPACT_SPARK, ImpactSparkParticle.Provider::new);
 		registry.register(ModParticles.IMPACT_DUST, ImpactDustParticle.Provider::new);
-		HudElementRegistry.attachElementAfter(VanillaHudElements.HELD_ITEM_TOOLTIP, CaliberForge.id("sniper_scope"), new SniperScopeOverlay());
+		SniperScopeOverlay.register();
 
 		ClientPreAttackCallback.EVENT.register(CaliberForgeClient::onPreAttack);
 		ClientPlayNetworking.registerGlobalReceiver(GunFeedbackPayload.TYPE, (payload, context) -> RecoilManager.addRecoil(payload.recoilDegrees()));

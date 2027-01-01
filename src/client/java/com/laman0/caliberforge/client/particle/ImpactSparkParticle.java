@@ -34,7 +34,7 @@ public final class ImpactSparkParticle extends SingleQuadParticle {
 		this.xd = xa * 0.75 + (this.random.nextDouble() - 0.5) * 0.03;
 		this.yd = ya * 0.75 + this.random.nextDouble() * 0.03;
 		this.zd = za * 0.75 + (this.random.nextDouble() - 0.5) * 0.03;
-		this.lifetime = 4 + this.random.nextInt(3);
+		this.lifetime = 3 + this.random.nextInt(3);
 		this.startSize = 0.024F + this.random.nextFloat() * 0.012F;
 		this.baseAlpha = 0.9F;
 		this.alpha = this.baseAlpha;

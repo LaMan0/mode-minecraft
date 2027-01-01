@@ -74,8 +74,9 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
   quand on relâche. Le champ de vision se resserre (×0,85 pour le pistolet, la mitraillette et le
   fusil à pompe, ×0,4 pour le fusil de précision) et la dispersion du tir est divisée par deux.
 - **Lunette de visée** : avec le fusil de précision, maintenir le clic droit fait apparaître une
-  lunette (masque circulaire noir, réticule et point rouge au centre de l'écran) qui remplace le
-  fusil en première personne et zoome fortement la vue.
+  lunette centrée sur l'écran (masque circulaire noir, réticule et point rouge exactement au
+  centre, réticule du jeu masqué) qui remplace le fusil en première personne et zoome fortement
+  la vue.
 - **Tir** : clic gauche. Un clic = un tir pour le pistolet, le fusil à pompe et le fusil de
   précision ; maintenir le clic gauche pour la mitraillette. Avec une arme en main, le clic gauche
   ne frappe pas et ne casse pas les blocs. On peut viser (clic droit) et tirer (clic gauche) en

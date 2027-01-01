@@ -25,9 +25,10 @@ Maintenir le clic droit épaule l'arme :
   bouton.
 - **Zoom du champ de vision** : ×0,85 pour le pistolet, la mitraillette et le fusil à pompe ;
   ×0,4 pour le fusil de précision.
-- **Lunette de visée (fusil de précision)** : en visant, un masque circulaire noir avec un
-  réticule (croix fine, poteaux épais, graduations et point rouge au centre de l'écran) recouvre
-  l'écran et remplace le fusil en première personne.
+- **Lunette de visée (fusil de précision)** : en visant, une lunette centrée sur l'écran
+  remplace le fusil en première personne et le réticule du jeu : masque circulaire noir, réticule
+  (croix fine, poteaux épais, graduations) et point rouge exactement au centre de l'écran, là où
+  partent les balles.
 - **Dispersion divisée par deux** : 0,8° → 0,4° (pistolet), 2,5° → 1,25° (mitraillette),
   cône de 8° → 4° (fusil à pompe), 0,05° → 0,025° (fusil de précision).
 - La visée s'interrompt toute seule si vous ouvrez un écran (inventaire, coffre…) ou pendant un
