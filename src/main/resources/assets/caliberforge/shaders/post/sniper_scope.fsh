@@ -31,10 +31,10 @@ layout(std140) uniform ScopeConfig {
 layout(location = 0) out vec4 fragColor;
 
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
-const int BLUR_TAPS = 16;
+const int BLUR_TAPS = 12;
 const float GOLDEN_ANGLE = 2.3999632;
 
-// Disc blur used for the out-of-focus world around the scope: one centre sample plus sixteen
+// Disc blur used for the out-of-focus world around the scope: one centre sample plus twelve
 // samples spread over a disc with a golden-angle spiral.
 vec3 blurOutside(vec2 uv) {
     float minDim = min(OutSize.x, OutSize.y);
@@ -60,18 +60,17 @@ void main() {
     float radius = length(pixel);
     float rn = radius / lensRadius;
 
-    vec3 color = vec3(0.0);
+    vec3 color;
 
     if (rn < 1.0) {
         // Sight picture seen through the lens.
-        float rr = rn;
 
         // Source pixel offset from the screen centre: divided by the magnification, plus a
         // quadratic barrel term that squeezes more of the scene towards the edge of the lens.
-        float scale = (1.0 / Magnification) * (1.0 + Distortion * rr * rr);
+        float scale = (1.0 / Magnification) * (1.0 + Distortion * rn * rn);
 
         // Chromatic aberration grows with the square of the distance from the centre.
-        float chromatic = Aberration * rr * rr;
+        float chromatic = Aberration * rn * rn;
 
         vec2 uvGreen = clamp(texCoord + pixel * (scale - 1.0) / OutSize, 0.0, 1.0);
         vec2 uvRed = clamp(texCoord + pixel * (scale * (1.0 + chromatic) - 1.0) / OutSize, 0.0, 1.0);
@@ -86,7 +85,7 @@ void main() {
         color = color * 0.94 + vec3(0.006, 0.012, 0.016);
 
         // Inner shadow cast by the tube wall on the rim of the lens.
-        float rim = smoothstep(0.68, 1.0, rr);
+        float rim = smoothstep(0.68, 1.0, rn);
         color *= 1.0 - RimDarkening * rim * rim;
     } else {
         // World seen around the scope: blurred, slightly desaturated and darkened.

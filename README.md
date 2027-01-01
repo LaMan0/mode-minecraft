@@ -227,7 +227,9 @@ tels quels dans le dépôt : ils ne sont pas produits par `generate_textures.py`
 L'effet de la lentille de la lunette est un effet de post-traitement du jeu : sa configuration est
 dans `assets/caliberforge/post_effect/sniper_scope.json` et son shader dans
 `assets/caliberforge/shaders/post/sniper_scope.fsh` (grossissement, déformation, franges colorées
-et flou du décor autour de la lunette).
+et flou du décor autour de la lunette). La découpe transparente au centre de `sniper_scope.png`
+fait 0,335 de la largeur de la texture, comme `LensRadius` dans le fichier de l'effet : les deux
+cercles doivent rester identiques.
 
 ---
 

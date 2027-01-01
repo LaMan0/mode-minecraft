@@ -48,10 +48,11 @@ Maintenir le clic droit épaule l'arme :
 - **Chargeur vide** : le clic gauche suivant lance automatiquement un rechargement s'il reste des
   munitions dans l'inventaire.
 - **Pendant un rechargement**, impossible de tirer.
-- Chaque tir applique un **recul** à la caméra : la vue monte vite au moment du tir, puis
-  redescend progressivement jusqu'à revenir exactement sur la visée d'avant le tir (environ une
-  seconde pour un tir isolé). En rafale de mitraillette, la vue monte tant que la gâchette est
-  tenue, puis redescend dès que vous relâchez.
+- Chaque tir applique un **recul** à la caméra : la vue monte vite au moment du tir (jusqu'au
+  recul complet de l'arme), puis redescend progressivement jusqu'à revenir exactement sur la
+  visée d'avant le tir (environ une seconde et demie pour un tir isolé). En rafale de
+  mitraillette, la vue monte tant que la gâchette est tenue (jusqu'à 8°), puis redescend dès que
+  vous relâchez.
 - Le tir utilise la direction du regard au moment où le serveur valide le coup ; les balles
   partent du canon, légèrement en avant des yeux.
 
