@@ -1,0 +1,84 @@
+{
+	"targets": {
+		"swap": {}
+	},
+	"passes": [
+		{
+			"vertex_shader": "minecraft:core/screenquad",
+			"fragment_shader": "caliberforge:post/sniper_scope",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "minecraft:main",
+					"bilinear": true
+				}
+			],
+			"output": "swap",
+			"uniforms": {
+				"ScopeConfig": [
+					{
+						"name": "LensRadius",
+						"type": "float",
+						"value": 0.335
+					},
+					{
+						"name": "Magnification",
+						"type": "float",
+						"value": 2.25
+					},
+					{
+						"name": "Distortion",
+						"type": "float",
+						"value": 0.28
+					},
+					{
+						"name": "Aberration",
+						"type": "float",
+						"value": 0.016
+					},
+					{
+						"name": "BlurRadius",
+						"type": "float",
+						"value": 0.022
+					},
+					{
+						"name": "OutsideDarken",
+						"type": "float",
+						"value": 0.52
+					},
+					{
+						"name": "OutsideSaturation",
+						"type": "float",
+						"value": 0.70
+					},
+					{
+						"name": "RimDarkening",
+						"type": "float",
+						"value": 0.58
+					}
+				]
+			}
+		},
+		{
+			"vertex_shader": "minecraft:core/screenquad",
+			"fragment_shader": "minecraft:post/blit",
+			"inputs": [
+				{
+					"sampler_name": "In",
+					"target": "swap",
+					"bilinear": true
+				}
+			],
+			"output": "minecraft:main",
+			"uniforms": {
+				"BlitConfig": [
+					{
+						"name": "ColorModulate",
+						"type": "vec4",
+						"value": [ 1.0, 1.0, 1.0, 1.0 ]
+					}
+				]
+			}
+		}
+	]
+}

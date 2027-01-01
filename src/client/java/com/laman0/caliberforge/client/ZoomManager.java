@@ -11,8 +11,8 @@ import com.laman0.caliberforge.item.GunState;
  * Smooth aiming state shared by the zoom and the shouldered gun pose.
  *
  * <p>While the player aims (right click held), the field of view zooms by the gun's own factor
- * (light for pistols, SMG and shotgun, strong for the scoped sniper rifle) and a 0..1 progress
- * value eases from the hip to the shouldered pose. The zoom is read by the client mixin on
+ * (light for all guns; the sniper rifle's strong magnification comes from the scope lens post
+ * effect) and a 0..1 progress value eases from the hip to the shouldered pose. The zoom is read by the client mixin on
  * {@code AbstractClientPlayer#getFieldOfViewModifier}; the pose progress is read by the mixin on
  * the first-person hands and items renderer.</p>
  */

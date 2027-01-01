@@ -11,7 +11,8 @@ import com.laman0.caliberforge.client.ZoomManager;
 
 /**
  * Applies the aim zoom (right click held) to the first-person field of view. Every firearm has
- * its own zoom factor, the sniper rifle having the strongest one.
+ * its own zoom factor; for the sniper rifle this is only a light zoom because the scope lens
+ * post effect magnifies the sight picture itself.
  */
 @Mixin(AbstractClientPlayer.class)
 public abstract class AbstractClientPlayerMixin {

@@ -5,6 +5,7 @@
 	"client": [
 		"AbstractClientPlayerMixin",
 		"FirstPersonHandsAndItemsRendererMixin",
+		"GameRendererMixin",
 		"LocalPlayerMixin"
 	],
 	"injectors": {

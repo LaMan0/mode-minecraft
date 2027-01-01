@@ -71,12 +71,16 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
 
 - **Visée** : maintenir le clic droit avec une arme en main épaule l'arme : le modèle 3D remonte
   progressivement au centre de l'écran, d'aplomb, la mire alignée sur le réticule, puis redescend
-  quand on relâche. Le champ de vision se resserre (×0,85 pour le pistolet, la mitraillette et le
-  fusil à pompe, ×0,4 pour le fusil de précision) et la dispersion du tir est divisée par deux.
-- **Lunette de visée** : avec le fusil de précision, maintenir le clic droit fait apparaître une
-  lunette centrée sur l'écran (masque circulaire noir, réticule et point rouge exactement au
-  centre, réticule du jeu masqué) qui remplace le fusil en première personne et zoome fortement
-  la vue.
+  quand on relâche. Le champ de vision se resserre légèrement (×0,85 pour le pistolet, la
+  mitraillette et le fusil à pompe, ×0,9 pour le fusil de précision) et la dispersion du tir est
+  divisée par deux.
+- **Lunette de visée** : avec le fusil de précision, maintenir le clic droit fait apparaître un
+  oculaire centré sur l'écran : bague métallique, œilleton en caoutchouc et verre avec reflets,
+  réticule (croix fine, poteaux épais, graduations) et point rouge exactement au centre, là où
+  partent les balles. La vue à travers la lentille est grossie (zoom ×0,4 au total) avec une
+  déformation de barillet sur les bords, de fines franges colorées et un bord de verre assombri ;
+  autour de la lunette, le décor reste visible, flouté et assombri. Le réticule du jeu est masqué
+  pendant la visée.
 - **Tir** : clic gauche. Un clic = un tir pour le pistolet, le fusil à pompe et le fusil de
   précision ; maintenir le clic gauche pour la mitraillette. Avec une arme en main, le clic gauche
   ne frappe pas et ne casse pas les blocs. On peut viser (clic droit) et tirer (clic gauche) en
@@ -88,11 +92,13 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
   durabilité de l'objet et tooltip complet (dégâts, munitions, chargeur, cadence, rechargement,
   particularités).
 - **Effets immersifs** : petit éclair et fines volutes de fumée à la sortie du canon, recul de la
-  caméra, **sons propres à chaque arme** (tir et rechargement pour le pistolet, la mitraillette,
+  caméra (la vue monte vite au tir puis redescend d'elle-même jusqu'à la visée d'avant le tir),
+  **sons propres à chaque arme** (tir et rechargement pour le pistolet, la mitraillette,
   le fusil à pompe et le fusil de précision, plus un clic à vide, un clic d'arme prête et un son
   d'impact de balle), petites étincelles et poussière aux points d'impact.
 - **Fusil de précision** : les dégâts ignorent les armures et les enchantements de protection ; en
-  visant (clic droit maintenu), la lunette de visée prend l'écran et zoome fortement (×0,4).
+  visant (clic droit maintenu), la lunette de visée grossit la vue à travers sa lentille (×0,4 au
+  total) tout en laissant voir le décor autour.
 
 ### Onglet créatif et langues
 
@@ -217,6 +223,11 @@ réécrit proprement les mêmes fichiers.
 Les sprites de particules (`textures/particle/`), la texture de la lunette de visée
 (`textures/gui/sniper_scope.png`) et les sons (`sounds/*.ogg`, Vorbis mono 44,1 kHz) sont fournis
 tels quels dans le dépôt : ils ne sont pas produits par `generate_textures.py`.
+
+L'effet de la lentille de la lunette est un effet de post-traitement du jeu : sa configuration est
+dans `assets/caliberforge/post_effect/sniper_scope.json` et son shader dans
+`assets/caliberforge/shaders/post/sniper_scope.fsh` (grossissement, déformation, franges colorées
+et flou du décor autour de la lunette).
 
 ---
 

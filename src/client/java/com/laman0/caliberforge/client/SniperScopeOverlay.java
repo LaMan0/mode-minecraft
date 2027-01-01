@@ -16,22 +16,28 @@ import com.laman0.caliberforge.CaliberForge;
 import com.laman0.caliberforge.item.SniperRifleItem;
 
 /**
- * Sniper scope view: while the player aims the sniper rifle (right click held), the screen darkens
- * to black, the first-person rifle is hidden, then a circular scope lens opens over a black mask.
- * The circular mask, the crosshair reticle and its red centre dot are baked into a single texture
- * that is mapped onto a square centred on the screen, so the lens and the red dot sit exactly on
- * the screen centre, where the bullets go. The reverse happens when the aim is released: the lens
- * closes to black before the rifle reappears.
+ * Sniper scope view. While the player aims the sniper rifle (right click held), the screen first
+ * darkens to black, the first-person rifle is hidden, and then the scope opens: a modeled eyepiece
+ * (bezel rings, rubber eyecup, glass sheen and reticle) is drawn around a circular lens, while the
+ * world stays visible around it, slightly zoomed, blurred and darkened.
  *
- * <p>This class also owns the two HUD hooks tied to the scope: the overlay element itself and
- * hiding the vanilla crosshair while the scope reticle replaces it.</p>
+ * <p>The lens itself is a real see-through window: the HUD overlay texture has a transparent hole
+ * where the eyepiece is, and a post effect ({@code assets/caliberforge/post_effect/sniper_scope.json}
+ * and {@code shaders/post/sniper_scope.fsh}) magnifies the world inside that hole with barrel
+ * distortion, chromatic aberration, a cool glass tint and an inner rim shadow. The reticle and its
+ * red centre dot stay sharp in the overlay, exactly on the screen centre where the bullets go. The
+ * reverse happens when the aim is released: the view closes to black before the rifle reappears.</p>
+ *
+ * <p>This class also owns the HUD hook that hides the vanilla crosshair while the scope replaces
+ * it, and tells the renderer when the scope post effect must be applied to the world.</p>
  */
 public final class SniperScopeOverlay implements HudElement {
 	private static final Identifier TEXTURE = CaliberForge.id("textures/gui/sniper_scope.png");
-	private static final int BLACK = 0xFF000000;
+	/** Post effect that magnifies, distorts and tints the lens and blurs the view around it. */
+	public static final Identifier POST_EFFECT_ID = CaliberForge.id("sniper_scope");
 	/** Aim progress at which the screen starts to darken towards the scope view. */
 	public static final float FADE_START = 0.45F;
-	/** Aim progress at which the screen is fully dark and the rifle is hidden behind the scope. */
+	/** Aim progress at which the screen is fully dark, the rifle is hidden and the scope opens. */
 	public static final float DARK_FULL = 0.72F;
 
 	/**
@@ -50,7 +56,8 @@ public final class SniperScopeOverlay implements HudElement {
 	/**
 	 * Single eligibility check of the scope view: a player is in game, the HUD is not hidden (F1),
 	 * the camera is in first person and the main hand holds the sniper rifle. Used by the overlay,
-	 * the crosshair hiding and the first-person rifle hiding so they cannot diverge.
+	 * the crosshair hiding, the first-person rifle hiding and the post effect so they cannot
+	 * diverge.
 	 */
 	private static boolean scopeEquipped(Minecraft client) {
 		LocalPlayer player = client.player;
@@ -69,21 +76,36 @@ public final class SniperScopeOverlay implements HudElement {
 	}
 
 	/**
-	 * True while the scope overlay is on screen (aim progress past the start of the fade). While
-	 * it is active the vanilla crosshair is hidden so only the scope reticle marks the aim point.
+	 * True while the scope overlay darkens the screen (aim progress past the start of the fade).
+	 * While it is active the vanilla crosshair is hidden so only the scope reticle marks the aim
+	 * point.
 	 */
 	private static boolean isActive(DeltaTracker deltaTracker) {
 		return activeProgress(Minecraft.getInstance(), deltaTracker) > FADE_START;
 	}
 
 	/**
-	 * True when the first-person sniper rifle model should be skipped during the frame with the
-	 * given partial tick: the screen is dark enough for the scope view and the scope is actually
-	 * shown (not when the HUD is hidden with F1).
+	 * True when the scope is fully open: the screen is dark enough for the scope view, the scope
+	 * is equipped and shown (not when the HUD is hidden with F1).
+	 */
+	private static boolean isScopeView(float partialTicks) {
+		return scopeEquipped(Minecraft.getInstance()) && ZoomManager.aimProgress(partialTicks) >= DARK_FULL;
+	}
+
+	/**
+	 * True when the first-person sniper rifle model must be skipped during the frame with the
+	 * given partial tick: the scope view has taken over the screen.
 	 */
 	public static boolean hidesRifle(float partialTicks) {
-		Minecraft client = Minecraft.getInstance();
-		return scopeEquipped(client) && ZoomManager.aimProgress(partialTicks) >= DARK_FULL;
+		return isScopeView(partialTicks);
+	}
+
+	/**
+	 * True when the world must be drawn through the scope post effect this frame. Asked every
+	 * frame by the game renderer while it collects the post effects to apply to the level.
+	 */
+	public static boolean shouldApplyPostEffect(DeltaTracker deltaTracker) {
+		return isScopeView(deltaTracker.getGameTimeDeltaPartialTick(false));
 	}
 
 	@Override
@@ -95,7 +117,8 @@ public final class SniperScopeOverlay implements HudElement {
 		}
 
 		// Black veil: rises from FADE_START to DARK_FULL, where the screen is completely black and
-		// the rifle gets hidden, then recedes as the scope lens opens up to full aim progress.
+		// the rifle gets hidden, then recedes as the scope opens up to full aim progress. The veil
+		// hides the switch to and from the scope post effect, which only runs from DARK_FULL.
 		float veil;
 
 		if (progress < DARK_FULL) {
@@ -124,19 +147,12 @@ public final class SniperScopeOverlay implements HudElement {
 		int left = (width - size) / 2;
 		int top = (height - size) / 2;
 
-		if (left > 0) {
-			graphics.fill(0, 0, left, height, BLACK);
-			graphics.fill(left + size, 0, width, height, BLACK);
-		}
-
-		if (top > 0) {
-			graphics.fill(left, 0, left + size, top, BLACK);
-			graphics.fill(left, top + size, left + size, height, BLACK);
-		}
-
-		// The lens mask, reticle and red dot are baked into the texture. Passing the blitted size
-		// as texture size (the same way the vanilla spyglass overlay blits its mask) makes the UVs
-		// span the whole texture, so the lens is drawn centred and exactly at its intended size.
+		// The texture holds the modeled eyepiece (gasket, metal bezel, knurled rubber eyecup), the
+		// glass sheen and the reticle. Its centre is transparent and the area outside the housing
+		// is transparent too, so the post effect shows through the lens and the world stays
+		// visible around the scope. Passing the blitted size as texture size (the same way the
+		// vanilla spyglass overlay blits its mask) makes the UVs span the whole texture, so the
+		// lens is drawn centred and exactly at its intended size.
 		graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, left, top, 0.0F, 0.0F, size, size, size, size);
 	}
 }

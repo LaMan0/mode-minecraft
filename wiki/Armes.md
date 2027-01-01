@@ -10,7 +10,7 @@ Elles tirent de vrais projectiles sans gravité, avec du recul et leurs propres 
 | Pistolet tactique | `caliberforge:tactical_pistol` | Balles légères | 12 | 6 | 0,3 s par tir (3,3 tirs/s) | 1,4 s | ×0,85 | Polyvalent, précis, recul modéré |
 | Mitraillette (SMG) | `caliberforge:smg` | Balles légères | 30 | 4 | 10 tirs/s (tir continu) | 2,1 s | ×0,85 | Très haute cadence, courte et moyenne portée |
 | Fusil à pompe | `caliberforge:pump_shotgun` | Cartouches | 6 | 5 × 6 plombs (30 max) | 1,1 s par tir | 2,6 s | ×0,85 | Dégâts massifs à bout portant, cône de 6 plombs |
-| Fusil de précision | `caliberforge:sniper_rifle` | Balles lourdes | 4 | 24 | 1,75 s par tir | 3,2 s | ×0,4 | Longue portée, perce-armures et enchantements, lunette de visée |
+| Fusil de précision | `caliberforge:sniper_rifle` | Balles lourdes | 4 | 24 | 1,75 s par tir | 3,2 s | ×0,4 (lentille) | Longue portée, perce-armures et enchantements, lunette de visée |
 
 Toutes les armes partagent les mêmes règles : **clic gauche** pour tirer, **clic droit maintenu**
 pour viser (pose épaulée, zoom et dispersion divisée par deux), **`R`** pour recharger. Voir
@@ -120,7 +120,9 @@ plombs sur une cible proche.
 ## Fusil de précision
 
 L'arme la plus puissante : **24 dégâts** par balle, des projectiles très rapides et une **lunette
-de visée** qui recouvre l'écran d'un masque circulaire avec réticule et zoome fortement la vue.
+de visée** : un oculaire avec bague métallique, œilleton en caoutchouc et verre à reflets, dont
+la lentille grossit la vue (×0,4 au total) avec une déformation de barillet et de fines franges
+colorées, tandis que le décor autour de la lunette reste visible, flouté et assombri.
 
 | Caractéristique | Valeur |
 | --- | --- |
@@ -131,9 +133,9 @@ de visée** qui recouvre l'écran d'un masque circulaire avec réticule et zoome
 | Rechargement | 3,2 s |
 | Vitesse du projectile | 8,0 blocs/tick (portée pratique ≈ 800 blocs) |
 | Dispersion | 0,05° (quasi nulle) |
-| Recul | 4,0° |
-| Zoom en visée | ×0,4 (le plus fort du mod), avec lunette de visée |
-| Particularités | Les dégâts **ignorent les armures** et les **enchantements de protection** ; en visée, le fusil est remplacé par la lunette (réticule et point rouge au centre de l'écran) |
+| Recul | 4,0° (la vue monte au tir puis redescend d'elle-même) |
+| Zoom en visée | ×0,4 à travers la lentille (le plus fort du mod), ou ×0,9 pour le décor autour |
+| Particularités | Les dégâts **ignorent les armures** et les **enchantements de protection** ; en visée, le fusil est remplacé par la lunette (réticule et point rouge au centre de l'écran, décor visible autour) |
 
 **Craft — établi d'armurerie :**
 
@@ -149,8 +151,8 @@ Coût : 5 lingots de titane + 3 lingots de plomb + 1 poudre à canon améliorée
 
 **Utilité et conseils :** élimine les cibles lourdement protégées (armure en diamant, Protection,
 Résistance) et couvre de très longues distances. Le temps de rechargement (3,2 s) et la cadence
-lente (1,75 s) punissent les tirs manqués : visez avec le clic droit (lunette de visée, zoom ×0,4)
-et tirez balle par balle. On peut viser et tirer accroupi comme debout ; être accroupi réduit
+lente (1,75 s) punissent les tirs manqués : visez avec le clic droit (lunette de visée, zoom ×0,4 à
+travers la lentille) et tirez balle par balle. On peut viser et tirer accroupi comme debout ; être accroupi réduit
 seulement votre silhouette.
 
 ## Projectiles et dégâts

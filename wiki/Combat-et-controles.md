@@ -24,11 +24,14 @@ Maintenir le clic droit épaule l'arme :
   regard) et sa mire arrive exactement sur le réticule. Elle redescend quand vous relâchez le
   bouton.
 - **Zoom du champ de vision** : ×0,85 pour le pistolet, la mitraillette et le fusil à pompe ;
-  ×0,4 pour le fusil de précision.
-- **Lunette de visée (fusil de précision)** : en visant, une lunette centrée sur l'écran
-  remplace le fusil en première personne et le réticule du jeu : masque circulaire noir, réticule
-  (croix fine, poteaux épais, graduations) et point rouge exactement au centre de l'écran, là où
-  partent les balles.
+  ×0,9 pour le fusil de précision (la lunette grossit ensuite le centre de la vue, soit ×0,4 au
+  total à travers la lentille).
+- **Lunette de visée (fusil de précision)** : en visant, un oculaire centré sur l'écran remplace le
+  fusil en première personne et le réticule du jeu : bague métallique, œilleton en caoutchouc et
+  verre avec reflets, réticule (croix fine, poteaux épais, graduations) et point rouge exactement
+  au centre de l'écran, là où partent les balles. À travers la lentille, la vue est grossie avec
+  une déformation de barillet, de fines franges colorées sur les bords et un bord de verre
+  assombri ; autour de la lunette, le décor reste visible, flouté et assombri.
 - **Dispersion divisée par deux** : 0,8° → 0,4° (pistolet), 2,5° → 1,25° (mitraillette),
   cône de 8° → 4° (fusil à pompe), 0,05° → 0,025° (fusil de précision).
 - La visée s'interrompt toute seule si vous ouvrez un écran (inventaire, coffre…) ou pendant un
@@ -45,8 +48,10 @@ Maintenir le clic droit épaule l'arme :
 - **Chargeur vide** : le clic gauche suivant lance automatiquement un rechargement s'il reste des
   munitions dans l'inventaire.
 - **Pendant un rechargement**, impossible de tirer.
-- Chaque tir applique un **recul** à la caméra : le réticule monte progressivement, un peu plus à
-  chaque balle pour la mitraillette.
+- Chaque tir applique un **recul** à la caméra : la vue monte vite au moment du tir, puis
+  redescend progressivement jusqu'à revenir exactement sur la visée d'avant le tir (environ une
+  seconde pour un tir isolé). En rafale de mitraillette, la vue monte tant que la gâchette est
+  tenue, puis redescend dès que vous relâchez.
 - Le tir utilise la direction du regard au moment où le serveur valide le coup ; les balles
   partent du canon, légèrement en avant des yeux.
 
@@ -71,7 +76,7 @@ Maintenir le clic droit épaule l'arme :
 | Barre d'action (au-dessus de la barre d'objets) | Nom de l'arme, munitions du chargeur (`x / y`), réserve totale de munitions du bon type ; état « Rechargement… » ; messages « Appuie sur R pour recharger » ou « Plus de munitions » |
 | Barre sous l'objet (remplace la durabilité) | Chargeur restant (vert → rouge quand il baisse) ou progression du rechargement (orange) |
 | Infobulle de l'arme (survol dans l'inventaire) | Dégâts, munitions, chargeur, cadence, temps de rechargement, particularité et rappel des commandes (clic droit : viser · clic gauche : tirer) |
-| Effets de tir | Petit éclair et fines volutes de fumée à la sortie du canon, recul de la caméra, son de tir propre à chaque arme |
+| Effets de tir | Petit éclair et fines volutes de fumée à la sortie du canon, recul de la caméra (montée puis retour à la visée), son de tir propre à chaque arme |
 | Impacts | Petites étincelles (et un peu de poussière sur les blocs), claquement discret d'impact |
 
 ## Dégâts et projectiles
@@ -98,8 +103,8 @@ Maintenir le clic droit épaule l'arme :
   dispersion, mais la réserve de balles part très vite.
 - **Fusil à pompe** : réservez-le aux distances courtes (moins de 15 blocs) et utilisez la visée
   pour concentrer les plombs.
-- **Fusil de précision** : installez-vous à distance, visez (lunette de visée, zoom ×0,4) et placez
-  une balle par cible ; les cibles en armure ne résistent pas à ses 24 dégâts.
+- **Fusil de précision** : installez-vous à distance, visez (lunette de visée, zoom ×0,4 à travers
+  la lentille) et placez une balle par cible ; les cibles en armure ne résistent pas à ses 24 dégâts.
 - **Accroupi** : réduit votre silhouette et vous permet de viser ou tirer dans la même posture
   (le zoom vient toujours du clic droit, pas de l'accroupissement).
 - **Multijoueur** : le serveur et le client doivent tous deux avoir Caliber & Forge et Fabric API.

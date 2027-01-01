@@ -13,8 +13,9 @@ import com.laman0.caliberforge.registry.ModSounds;
 
 /**
  * Sniper Rifle: extreme damage at long range, armour and enchantment piercing, and a telescopic
- * scope. Holding right click raises the rifle to the centre, then a circular scope view with a
- * crosshair reticle fades in and zooms the field of view strongly.
+ * scope. Holding right click raises the rifle to the centre, then the scope view fades in: a
+ * modeled eyepiece with a see-through lens shows the world magnified with glass distortion, while
+ * the world around the scope stays visible, blurred and darkened.
  */
 public final class SniperRifleItem extends GunItem {
 	public static final GunSpec SPEC = new GunSpec(
@@ -53,9 +54,14 @@ public final class SniperRifleItem extends GunItem {
 		return AIM_LEFT;
 	}
 
+	/**
+	 * Light zoom of the whole view while aiming: the strong magnification comes from the scope
+	 * lens post effect (x2.25 inside the lens, so the sight picture is zoomed x0.40 overall) and
+	 * the world around the eyepiece stays visible at this light zoom.
+	 */
 	@Override
 	public float aimFovMultiplier() {
-		return 0.40F;
+		return 0.90F;
 	}
 
 	@Override
