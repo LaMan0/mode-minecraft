@@ -34,4 +34,11 @@ public class ShotgunPelletEntity extends AbstractBulletEntity {
 	protected Item getDefaultItem() {
 		return ModItems.SHOTGUN_SHELLS;
 	}
+
+	private static final TracerStyle TRACER = new TracerStyle(1.1F, 0.022F, 0xFFE0A0, 0xFF7F2A);
+
+	@Override
+	public TracerStyle tracerStyle() {
+		return TRACER;
+	}
 }

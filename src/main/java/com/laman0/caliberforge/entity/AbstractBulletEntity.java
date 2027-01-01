@@ -58,6 +58,24 @@ public abstract class AbstractBulletEntity extends ThrowableItemProjectile {
 	 */
 	protected abstract int maxLifetimeTicks();
 
+	/**
+	 * Visual description of the glowing tracer drawn behind a bullet on the client.
+	 *
+	 * @param length tracer streak length in blocks
+	 * @param halfWidth half width in blocks of the bright core of the streak
+	 * @param coreColor RGB colour of the bright core and hot centre of the bloom
+	 * @param glowColor RGB colour of the bloom halo and outer glow
+	 */
+	public record TracerStyle(float length, float halfWidth, int coreColor, int glowColor) {
+	}
+
+	/**
+	 * Tracer look of this bullet: warm amber by default, overridden by each gun's bullet class.
+	 */
+	public TracerStyle tracerStyle() {
+		return new TracerStyle(2.0F, 0.028F, 0xFFF1C4, 0xFFAE4E);
+	}
+
 	@Override
 	protected double getDefaultGravity() {
 		return 0.0;

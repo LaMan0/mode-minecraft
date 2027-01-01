@@ -34,4 +34,11 @@ public class SmgBulletEntity extends AbstractBulletEntity {
 	protected Item getDefaultItem() {
 		return ModItems.LIGHT_ROUNDS;
 	}
+
+	private static final TracerStyle TRACER = new TracerStyle(2.2F, 0.024F, 0xFFF0B4, 0xFF9838);
+
+	@Override
+	public TracerStyle tracerStyle() {
+		return TRACER;
+	}
 }

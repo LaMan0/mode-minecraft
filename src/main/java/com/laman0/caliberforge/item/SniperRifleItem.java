@@ -13,9 +13,10 @@ import com.laman0.caliberforge.registry.ModSounds;
 
 /**
  * Sniper Rifle: extreme damage at long range, armour and enchantment piercing, and a telescopic
- * scope. Holding right click raises the rifle to the centre, then the scope view fades in: a
- * modeled eyepiece with a see-through lens shows the world magnified with glass distortion, while
- * the world around the scope stays visible, blurred and darkened.
+ * scope. Holding right click raises the rifle to the centre while the modeled scope comes up to
+ * the eye: its dark glass lens grows and moves to the screen centre, then the lens view takes
+ * over and shows the world magnified with glass distortion, while the world around the scope
+ * stays visible, blurred and darkened.
  */
 public final class SniperRifleItem extends GunItem {
 	public static final GunSpec SPEC = new GunSpec(

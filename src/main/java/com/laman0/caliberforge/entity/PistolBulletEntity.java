@@ -30,8 +30,15 @@ public class PistolBulletEntity extends AbstractBulletEntity {
 		return 40;
 	}
 
+	private static final TracerStyle TRACER = new TracerStyle(2.0F, 0.028F, 0xFFF1C4, 0xFFAE4E);
+
 	@Override
 	protected Item getDefaultItem() {
 		return ModItems.LIGHT_ROUNDS;
+	}
+
+	@Override
+	public TracerStyle tracerStyle() {
+		return TRACER;
 	}
 }

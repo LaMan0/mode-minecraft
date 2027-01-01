@@ -7,7 +7,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -57,10 +56,10 @@ public final class CaliberForgeClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		EntityRenderers.register(ModEntityTypes.PISTOL_BULLET, ThrownItemRenderer::new);
-		EntityRenderers.register(ModEntityTypes.SMG_BULLET, ThrownItemRenderer::new);
-		EntityRenderers.register(ModEntityTypes.SHOTGUN_PELLET, ThrownItemRenderer::new);
-		EntityRenderers.register(ModEntityTypes.SNIPER_BULLET, ThrownItemRenderer::new);
+		EntityRenderers.register(ModEntityTypes.PISTOL_BULLET, BulletEntityRenderer::new);
+		EntityRenderers.register(ModEntityTypes.SMG_BULLET, BulletEntityRenderer::new);
+		EntityRenderers.register(ModEntityTypes.SHOTGUN_PELLET, BulletEntityRenderer::new);
+		EntityRenderers.register(ModEntityTypes.SNIPER_BULLET, BulletEntityRenderer::new);
 		MenuScreens.register(ModMenus.ARMORY_BENCH, ArmoryBenchScreen::new);
 
 		ParticleProviderRegistry registry = ParticleProviderRegistry.getInstance();

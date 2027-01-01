@@ -5,6 +5,7 @@ import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.laman0.caliberforge.item.GuideBookGiver;
 import com.laman0.caliberforge.item.GunService;
 import com.laman0.caliberforge.network.ModNetworking;
 import com.laman0.caliberforge.registry.ModBlockEntities;
@@ -39,6 +40,7 @@ public final class CaliberForge implements ModInitializer {
 		ModSounds.initialize();
 		ModNetworking.initialize();
 		ModWorldgen.initialize();
+		GuideBookGiver.initialize();
 		GunService.registerEvents();
 		LOGGER.info("Caliber & Forge loaded.");
 	}

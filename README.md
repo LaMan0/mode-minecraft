@@ -61,7 +61,11 @@ entièrement synchronisés serveur/client, et le contenu de l'établi est sauveg
 | **Fusil de précision** | Balles lourdes | 4 | 24 | Semi-auto (1,75 s) | 3,2 s | Longue portée, perce-armures et enchantements, lunette de visée (zoom ×0,4) en visant (clic droit) |
 
 Chaque arme possède sa propre entité projectile (`pistol_bullet`, `smg_bullet`, `shotgun_pellet`,
-`sniper_bullet`), son type de dégâts, sa vitesse, sa dispersion, son recul et ses sons.
+`sniper_bullet`), son type de dégâts, sa vitesse, sa dispersion, son recul et ses sons. En vol, chaque
+balle est dessinée comme une **traçante lumineuse avec bloom** : un halo lumineux additif autour de
+la tête (large diffusion, lueur principale et cœur blanc) et une traînée lumineuse qui s'estompe
+vers l'arrière, chaude (ambre) pour le pistolet, la mitraillette et le fusil à pompe, froide (bleu
+blanc) pour le fusil de précision. La taille et la couleur de la traçante dépendent de l'arme.
 
 Chaque arme possède aussi un **modèle 3D** en cuboïdes, visible dans les mains en première et en
 troisième personne (main droite comme main gauche). Dans l'inventaire, au sol, dans les cadres et
@@ -74,13 +78,15 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
   quand on relâche. Le champ de vision se resserre légèrement (×0,85 pour le pistolet, la
   mitraillette et le fusil à pompe, ×0,9 pour le fusil de précision) et la dispersion du tir est
   divisée par deux.
-- **Lunette de visée** : avec le fusil de précision, maintenir le clic droit fait apparaître un
-  oculaire centré sur l'écran : bague métallique, œilleton en caoutchouc et verre avec reflets,
-  réticule (croix fine, poteaux épais, graduations) et point rouge exactement au centre, là où
-  partent les balles. La vue à travers la lentille est grossie (zoom ×0,4 au total) avec une
-  déformation de barillet sur les bords, de fines franges colorées et un bord de verre assombri ;
-  autour de la lunette, le décor reste visible, flouté et assombri. Le réticule du jeu est masqué
-  pendant la visée.
+- **Lunette de visée** : avec le fusil de précision, maintenir le clic droit fait monter la
+  lunette vers l'œil : l'oculaire (bague métallique, œilleton en caoutchouc, verre sombre à reflets)
+  grossit et se déplace depuis le coin bas de l'écran jusqu'au centre en environ 0,45 s, puis devient
+  le viseur : réticule (croix fine, poteaux épais, graduations) et point rouge exactement au centre,
+  là où partent les balles. Un bref éclat de verre accompagne le passage à la vue grossie. La vue à
+  travers la lentille est grossie (zoom ×0,4 au total) avec une déformation de barillet sur les
+  bords, de fines franges colorées et un bord de verre assombri ; autour de la lunette, le décor
+  reste visible, flouté et assombri. Relâcher le clic droit fait redescendre la lunette vers l'arme.
+  Le réticule du jeu est masqué pendant la visée.
 - **Tir** : clic gauche. Un clic = un tir pour le pistolet, le fusil à pompe et le fusil de
   précision ; maintenir le clic gauche pour la mitraillette. Avec une arme en main, le clic gauche
   ne frappe pas et ne casse pas les blocs. On peut viser (clic droit) et tirer (clic gauche) en
@@ -91,20 +97,25 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
 - **Affichage des munitions** : action bar (chargeur + réserve + état de rechargement), barre de
   durabilité de l'objet et tooltip complet (dégâts, munitions, chargeur, cadence, rechargement,
   particularités).
-- **Effets immersifs** : petit éclair et fines volutes de fumée à la sortie du canon, recul de la
-  caméra (la vue monte vite au tir puis redescend d'elle-même jusqu'à la visée d'avant le tir),
-  **sons propres à chaque arme** (tir et rechargement pour le pistolet, la mitraillette,
-  le fusil à pompe et le fusil de précision, plus un clic à vide, un clic d'arme prête et un son
-  d'impact de balle), petites étincelles et poussière aux points d'impact.
+- **Effets immersifs** : petit éclair et fines volutes de fumée à la sortie du canon, balles
+  traçantes lumineuses avec halo de bloom, recul de la caméra (la vue monte vite au tir puis
+  redescend d'elle-même jusqu'à la visée d'avant le tir), **sons propres à chaque arme** (tir et
+  rechargement pour le pistolet, la mitraillette, le fusil à pompe et le fusil de précision, plus
+  un clic à vide, un clic d'arme prête et un son d'impact de balle), petites étincelles et poussière
+  aux points d'impact.
 - **Fusil de précision** : les dégâts ignorent les armures et les enchantements de protection ; en
   visant (clic droit maintenu), la lunette de visée grossit la vue à travers sa lentille (×0,4 au
   total) tout en laissant voir le décor autour.
 
-### Onglet créatif et langues
+### Guide de l'armurier
 
-- Onglet créatif dédié **Caliber & Forge**.
-- Fichiers de langue complets `en_us.json` et `fr_fr.json` (noms, tooltips, HUD, touches, messages
-  de mort).
+Un **livre écrit** (`caliberforge:guide_book`, « Guide de l'armurier ») est donné automatiquement
+dans l'inventaire de chaque joueur lors de sa première arrivée dans un monde (création du monde ou
+première connexion). Il se lit par un clic droit, comme un livre écrit vanilla : 21 pages illustrées
+de recettes en grille qui expliquent les armes, les munitions, les minerais, les blocs, l'établi
+d'armurerie, leurs crafts (et dans quel bloc les faire), les commandes, la lunette et des conseils.
+Le texte suit la langue du joueur (`fr_fr` / `en_us`). Le livre est aussi disponible dans l'onglet
+créatif et par `/give @s caliberforge:guide_book`.
 
 ---
 
@@ -220,8 +231,10 @@ Le script est déjà exécuté et les PNG sont présents dans
 `src/main/resources/assets/caliberforge/textures/`. Vous pouvez le relancer sans risque : il
 réécrit proprement les mêmes fichiers.
 
-Les sprites de particules (`textures/particle/`), la texture de la lunette de visée
-(`textures/gui/sniper_scope.png`) et les sons (`sounds/*.ogg`, Vorbis mono 44,1 kHz) sont fournis
+Les sprites de particules (`textures/particle/`), les textures de la lunette de visée
+(`textures/gui/sniper_scope.png`, `sniper_scope_glass.png` et `sniper_scope_glint.png`), les
+textures des tracantes (`textures/entity/bullet_glow.png` et `bullet_tracer.png`), l'icône du guide
+(`textures/item/guide_book.png`) et les sons (`sounds/*.ogg`, Vorbis mono 44,1 kHz) sont fournis
 tels quels dans le dépôt : ils ne sont pas produits par `generate_textures.py`.
 
 L'effet de la lentille de la lunette est un effet de post-traitement du jeu : sa configuration est

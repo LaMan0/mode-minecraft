@@ -24,6 +24,7 @@ lunette de visée pour le fusil de précision.
 - **1 poudre** : la poudre à canon améliorée.
 - **3 munitions** : balles de calibre léger, cartouches de fusil à pompe, balles lourdes de précision.
 - **4 armes** : pistolet tactique, mitraillette (SMG), fusil à pompe, fusil de précision.
+- **1 livre** : le Guide de l'armurier, donné dans l'inventaire à la première arrivée dans un monde ; un clic droit l'ouvre (21 pages : armes, minerais, blocs, crafts, commandes et conseils).
 
 ## Démarrage rapide
 
@@ -68,6 +69,7 @@ Tous les objets et blocs du mod utilisent l'espace de noms `caliberforge`. Exemp
 /give @s caliberforge:shotgun_shells 64
 /give @s caliberforge:heavy_rounds 64
 /give @s caliberforge:armory_bench
+/give @s caliberforge:guide_book
 ```
 
 Chaque page du wiki donne l'identifiant complet des blocs, objets et armes qu'elle décrit.

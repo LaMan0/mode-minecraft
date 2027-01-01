@@ -34,4 +34,11 @@ public class SniperBulletEntity extends AbstractBulletEntity {
 	protected Item getDefaultItem() {
 		return ModItems.HEAVY_ROUNDS;
 	}
+
+	private static final TracerStyle TRACER = new TracerStyle(4.4F, 0.045F, 0xEAF8FF, 0x66BCFF);
+
+	@Override
+	public TracerStyle tracerStyle() {
+		return TRACER;
+	}
 }

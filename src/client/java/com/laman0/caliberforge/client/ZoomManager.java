@@ -18,18 +18,22 @@ import com.laman0.caliberforge.item.SniperRifleItem;
  * read by the mixin on the first-person hands and items renderer.</p>
  *
  * <p>The sniper scope view has its own 0..1 progress, stepped linearly over twelve ticks (about
- * 0.6 s), so opening and closing the scope are symmetric and always include one fully dark frame
- * at {@link #SCOPE_OPEN_AT}: the scope overlay, the post effect and the hidden rifle switch
- * exactly there, while the screen is black. This progress is independent of the faster pose
- * easing, so the scope closes through black before the rifle comes back.</p>
+ * 0.6 s), so opening and closing the scope are symmetric. From 0 to {@link #SCOPE_ALIGNED_AT}
+ * (nine ticks, about 0.45 s) the modeled scope rises towards the eye: it grows and moves from the
+ * lower corner of the screen to its centre. At {@link #SCOPE_ALIGNED_AT} the scope fills the
+ * view, the lens post effect takes over the screen centre and the first-person rifle is hidden;
+ * a bright lens glint grows over the three ticks before and fades over the three ticks after that
+ * moment, hiding the switch between the two views. Closing runs the same steps in reverse. This
+ * progress is independent of the faster pose easing, so the scope lifts off and settles back on
+ * its own timing.</p>
  */
 public final class ZoomManager {
 	private static final float SMOOTHING = 0.35F;
 	private static final float POSE_SMOOTHING = 0.45F;
 	/** Scope view progress gained or lost per tick: twelve ticks (0.6 s) for a full open or close. */
 	private static final float SCOPE_STEP = 1.0F / 12.0F;
-	/** Scope progress at which the screen is fully dark and the scope view takes over. */
-	public static final float SCOPE_OPEN_AT = 0.5F;
+	/** Scope progress at which the scope is at the eye: the lens view takes over there. */
+	public static final float SCOPE_ALIGNED_AT = 0.75F;
 
 	private static float currentMultiplier = 1.0F;
 	private static float targetMultiplier = 1.0F;
@@ -82,28 +86,15 @@ public final class ZoomManager {
 	}
 
 	/**
-	 * Steps the scope progress towards its target and stops on {@link #SCOPE_OPEN_AT} for one tick
-	 * when it crosses it, so the frame where the scope view switches on or off is fully dark.
+	 * Steps the scope progress towards its target by one tick's worth, without overshooting.
 	 */
 	private static float advanceScope(float current, float target) {
 		if (current < target) {
-			float next = Math.min(target, current + SCOPE_STEP);
-
-			if (current < SCOPE_OPEN_AT && next > SCOPE_OPEN_AT) {
-				next = SCOPE_OPEN_AT;
-			}
-
-			return next;
+			return Math.min(target, current + SCOPE_STEP);
 		}
 
 		if (current > target) {
-			float next = Math.max(target, current - SCOPE_STEP);
-
-			if (current > SCOPE_OPEN_AT && next < SCOPE_OPEN_AT) {
-				next = SCOPE_OPEN_AT;
-			}
-
-			return next;
+			return Math.max(target, current - SCOPE_STEP);
 		}
 
 		return current;
@@ -122,8 +113,9 @@ public final class ZoomManager {
 
 	/**
 	 * Sniper scope view progress for the current frame: 0 is closed, 1 is fully open. Below
-	 * {@link #SCOPE_OPEN_AT} the screen darkens, at {@link #SCOPE_OPEN_AT} it is fully black and
-	 * the scope view takes over, above it the scope view fades in.
+	 * {@link #SCOPE_ALIGNED_AT} the scope is still rising towards the eye; at
+	 * {@link #SCOPE_ALIGNED_AT} it fills the view and the lens view takes over; above it the lens
+	 * glint fades out.
 	 */
 	public static float scopeAmount(float partialTicks) {
 		return Mth.clamp(Mth.lerp(partialTicks, previousScopeAmount, currentScopeAmount), 0.0F, 1.0F);

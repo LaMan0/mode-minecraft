@@ -1,7 +1,7 @@
 # Armes
 
 Caliber & Forge ajoute **4 armes à feu**, toutes fabriquées à l'[établi d'armurerie](Etabli-d-armurerie.md).
-Elles tirent de vrais projectiles sans gravité, avec du recul et leurs propres effets de bouche, de fumée et sons (tir et rechargement distincts pour chaque arme).
+Elles tirent de vrais projectiles sans gravité, avec du recul et leurs propres effets de bouche, de fumée et sons (tir et rechargement distincts pour chaque arme). En vol, chaque balle laisse une **tracante lumineuse avec bloom** : un halo de lumière autour de la balle et une traînée qui s'estompe derrière elle (ambre pour le pistolet, la mitraillette et le fusil à pompe ; bleu blanc pour le fusil de précision).
 
 ## Vue d'ensemble
 
@@ -119,10 +119,11 @@ plombs sur une cible proche.
 
 ## Fusil de précision
 
-L'arme la plus puissante : **24 dégâts** par balle, des projectiles très rapides et une **lunette
-de visée** : un oculaire avec bague métallique, œilleton en caoutchouc et verre à reflets, dont
-la lentille grossit la vue (×0,4 au total) avec une déformation de barillet et de fines franges
-colorées, tandis que le décor autour de la lunette reste visible, flouté et assombri.
+L'arme la plus puissante : **24 dégâts** par balle, des projectiles très rapides (tracante bleu
+blanc) et une **lunette de visée** : en visant, l'oculaire (bague métallique, œilleton en
+caoutchouc, verre sombre à reflets) monte depuis le coin de l'écran jusqu'à l'œil et devient le
+viseur. La lentille grossit alors la vue (×0,4 au total) avec une déformation de barillet et de
+fines franges colorées, tandis que le décor autour de la lunette reste visible, flouté et assombri.
 
 | Caractéristique | Valeur |
 | --- | --- |
@@ -135,7 +136,7 @@ colorées, tandis que le décor autour de la lunette reste visible, flouté et a
 | Dispersion | 0,05° (quasi nulle) |
 | Recul | 4,0° (la vue monte au tir puis redescend d'elle-même) |
 | Zoom en visée | ×0,4 à travers la lentille (le plus fort du mod), ou ×0,9 pour le décor autour |
-| Particularités | Les dégâts **ignorent les armures** et les **enchantements de protection** ; en visée, le fusil est remplacé par la lunette (réticule et point rouge au centre de l'écran, décor visible autour) |
+| Particularités | Les dégâts **ignorent les armures** et les **enchantements de protection** ; en visée, la lunette monte jusqu'à l'œil puis remplace le fusil (réticule et point rouge au centre de l'écran, décor visible autour) |
 
 **Craft — établi d'armurerie :**
 

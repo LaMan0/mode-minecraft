@@ -26,12 +26,14 @@ Maintenir le clic droit épaule l'arme :
 - **Zoom du champ de vision** : ×0,85 pour le pistolet, la mitraillette et le fusil à pompe ;
   ×0,9 pour le fusil de précision (la lunette grossit ensuite le centre de la vue, soit ×0,4 au
   total à travers la lentille).
-- **Lunette de visée (fusil de précision)** : en visant, un oculaire centré sur l'écran remplace le
-  fusil en première personne et le réticule du jeu : bague métallique, œilleton en caoutchouc et
-  verre avec reflets, réticule (croix fine, poteaux épais, graduations) et point rouge exactement
-  au centre de l'écran, là où partent les balles. À travers la lentille, la vue est grossie avec
-  une déformation de barillet, de fines franges colorées sur les bords et un bord de verre
-  assombri ; autour de la lunette, le décor reste visible, flouté et assombri.
+- **Lunette de visée (fusil de précision)** : en visant, la lunette monte jusqu'à l'œil au lieu
+d'un fondu au noir : l'oculaire (bague métallique, œilleton en caoutchouc, verre sombre à reflets)
+  grossit et se déplace du coin bas de l'écran vers le centre en environ 0,45 s, puis devient le
+  viseur : réticule (croix fine, poteaux épais, graduations) et point rouge exactement au centre de
+  l'écran, là où partent les balles. Un bref éclat de verre masque le passage à la vue grossie. À
+  travers la lentille, la vue est grossie avec une déformation de barillet, de fines franges colorées
+  sur les bords et un bord de verre assombri ; autour de la lunette, le décor reste visible, flouté
+  et assombri. En relâchant le clic droit, la lunette redescend vers l'arme et le fusil réapparaît.
 - **Dispersion divisée par deux** : 0,8° → 0,4° (pistolet), 2,5° → 1,25° (mitraillette),
   cône de 8° → 4° (fusil à pompe), 0,05° → 0,025° (fusil de précision).
 - La visée s'interrompt toute seule si vous ouvrez un écran (inventaire, coffre…) ou pendant un
@@ -77,7 +79,7 @@ Maintenir le clic droit épaule l'arme :
 | Barre d'action (au-dessus de la barre d'objets) | Nom de l'arme, munitions du chargeur (`x / y`), réserve totale de munitions du bon type ; état « Rechargement… » ; messages « Appuie sur R pour recharger » ou « Plus de munitions » |
 | Barre sous l'objet (remplace la durabilité) | Chargeur restant (vert → rouge quand il baisse) ou progression du rechargement (orange) |
 | Infobulle de l'arme (survol dans l'inventaire) | Dégâts, munitions, chargeur, cadence, temps de rechargement, particularité et rappel des commandes (clic droit : viser · clic gauche : tirer) |
-| Effets de tir | Petit éclair et fines volutes de fumée à la sortie du canon, recul de la caméra (montée puis retour à la visée), son de tir propre à chaque arme |
+| Effets de tir | Petit éclair et fines volutes de fumée à la sortie du canon, balles traçantes lumineuses avec halo de bloom (ambre, ou bleu blanc pour le fusil de précision), recul de la caméra (montée puis retour à la visée), son de tir propre à chaque arme |
 | Impacts | Petites étincelles (et un peu de poussière sur les blocs), claquement discret d'impact |
 
 ## Dégâts et projectiles
@@ -109,5 +111,12 @@ Maintenir le clic droit épaule l'arme :
 - **Accroupi** : réduit votre silhouette et vous permet de viser ou tirer dans la même posture
   (le zoom vient toujours du clic droit, pas de l'accroupissement).
 - **Multijoueur** : le serveur et le client doivent tous deux avoir Caliber & Forge et Fabric API.
+
+## Guide de l'armurier
+
+Un livre écrit, le **Guide de l'armurier** (`caliberforge:guide_book`), est donné dans l'inventaire
+de chaque joueur lors de sa première arrivée dans un monde. Un clic droit l'ouvre : ses 21 pages
+résument les armes, munitions, minerais, blocs, l'établi d'armurerie, les crafts et les commandes.
+On peut aussi l'obtenir dans l'onglet créatif ou avec `/give @s caliberforge:guide_book`.
 
 Voir aussi : [Armes](Armes.md) · [Munitions](Munitions.md) · [Établi d'armurerie](Etabli-d-armurerie.md)
