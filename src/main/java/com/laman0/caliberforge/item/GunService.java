@@ -3,7 +3,6 @@ package com.laman0.caliberforge.item;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -16,12 +15,12 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import com.laman0.caliberforge.entity.AbstractBulletEntity;
 import com.laman0.caliberforge.network.GunFeedbackPayload;
 import com.laman0.caliberforge.registry.ModComponents;
+import com.laman0.caliberforge.registry.ModSounds;
 
 /**
  * Server-side firearm logic: shooting, reloading, cooldown and reload countdowns.
  */
 public final class GunService {
-	private static final int RELOAD_SOUND_INTERVAL_TICKS = 10;
 	/** Spread is multiplied by this factor while the shooter aims (right click held). */
 	private static final float AIM_SPREAD_MULTIPLIER = 0.5F;
 
@@ -72,9 +71,9 @@ public final class GunService {
 			level.addFreshEntity(bullet);
 		}
 
-		boolean heavy = spec.pellets() > 1 || spec.ammoType() == AmmoType.HEAVY;
-		GunItem.spawnMuzzleEffects(level, spawnPosition, heavy);
-		level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), gun.fireSound(), SoundSource.PLAYERS, gun.fireVolume(), spec.soundPitch());
+		gun.spawnMuzzleEffects(level, spawnPosition, look);
+		level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), gun.fireSound(), SoundSource.PLAYERS, gun.fireVolume(),
+				spec.soundPitch() * (0.97F + random.nextFloat() * 0.06F));
 		ServerPlayNetworking.send(player, new GunFeedbackPayload(spec.recoilDegrees()));
 		player.swing(hand, stack.getInteractAnimation(), true);
 		syncHeldItem(player);
@@ -98,12 +97,12 @@ public final class GunService {
 		}
 
 		if (!player.hasInfiniteMaterials() && countAmmo(player, spec.ammoType()) <= 0) {
-			level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.LEVER_CLICK, SoundSource.PLAYERS, 0.5F, 0.7F);
+			level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), ModSounds.EMPTY_CLICK, SoundSource.PLAYERS, 0.6F, 1.0F);
 			return;
 		}
 
 		stack.set(ModComponents.GUN_STATE, new GunState(state.ammo(), spec.reloadTicks(), 0));
-		level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.CROSSBOW_LOADING_START.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
+		level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), gun.reloadSound(), SoundSource.PLAYERS, 0.9F, 1.0F);
 		syncHeldItem(player);
 	}
 
@@ -139,21 +138,12 @@ public final class GunService {
 
 		if (reloadTicks > 0) {
 			reloadTicks--;
-			int elapsed = spec.reloadTicks() - reloadTicks;
-
-			if (reloadTicks > 0 && elapsed > 0 && elapsed % RELOAD_SOUND_INTERVAL_TICKS == 0) {
-				level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.CROSSBOW_LOADING_MIDDLE.value(), SoundSource.PLAYERS, 0.8F, 1.0F);
-			}
 
 			if (reloadTicks == 0) {
 				int needed = spec.magazineSize() - ammo;
 				int loaded = player.hasInfiniteMaterials() ? needed : consumeAmmo(player, spec.ammoType(), needed);
 				ammo += loaded;
-				level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.CROSSBOW_LOADING_END.value(), SoundSource.PLAYERS, 1.0F, 1.0F);
-
-				if (spec.ammoType() == AmmoType.SHELL) {
-					level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.PLAYERS, 0.7F, 0.9F);
-				}
+				level.playSound(null, player.getX(), player.getEyeY(), player.getZ(), ModSounds.RELOAD_READY, SoundSource.PLAYERS, 0.6F, 1.0F);
 			}
 		}
 

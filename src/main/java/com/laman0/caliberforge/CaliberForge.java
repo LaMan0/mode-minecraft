@@ -13,7 +13,9 @@ import com.laman0.caliberforge.registry.ModComponents;
 import com.laman0.caliberforge.registry.ModEntityTypes;
 import com.laman0.caliberforge.registry.ModItems;
 import com.laman0.caliberforge.registry.ModMenus;
+import com.laman0.caliberforge.registry.ModParticles;
 import com.laman0.caliberforge.registry.ModRecipes;
+import com.laman0.caliberforge.registry.ModSounds;
 import com.laman0.caliberforge.world.ModWorldgen;
 
 public final class CaliberForge implements ModInitializer {
@@ -33,6 +35,8 @@ public final class CaliberForge implements ModInitializer {
 		ModRecipes.initialize();
 		ModMenus.initialize();
 		ModEntityTypes.initialize();
+		ModParticles.initialize();
+		ModSounds.initialize();
 		ModNetworking.initialize();
 		ModWorldgen.initialize();
 		GunService.registerEvents();

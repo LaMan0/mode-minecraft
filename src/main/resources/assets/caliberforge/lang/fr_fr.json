@@ -49,7 +49,7 @@
   "tooltip.caliberforge.gun.fire_rate": "Cadence : %s coups/s",
   "tooltip.caliberforge.gun.reload": "Rechargement : %s s",
   "tooltip.caliberforge.trait.cone": "Tir en cône · fort recul",
-  "tooltip.caliberforge.trait.scope": "Perce-armures · zoom ×0,55 en visant (clic droit)",
+  "tooltip.caliberforge.trait.scope": "Perce-armures · lunette de visée (zoom ×0,4) en visant (clic droit)",
   "tooltip.caliberforge.trait.auto": "Tir automatique",
   "tooltip.caliberforge.trait.semi_auto": "Tir semi-automatique",
   "tooltip.caliberforge.gun.controls": "Clic droit : viser · Clic gauche : tirer",
@@ -67,5 +67,16 @@
   "death.attack.shotgun_pellet": "%1$s a été fauché par %2$s",
   "death.attack.shotgun_pellet.item": "%1$s a été fauché par %2$s avec %3$s",
   "death.attack.sniper_bullet": "%1$s a été pris pour cible par %2$s",
-  "death.attack.sniper_bullet.item": "%1$s a été pris pour cible par %2$s avec %3$s"
+  "death.attack.sniper_bullet.item": "%1$s a été pris pour cible par %2$s avec %3$s",
+  "subtitles.caliberforge.tactical_pistol.shoot": "Coup de feu (pistolet)",
+  "subtitles.caliberforge.smg.shoot": "Coup de feu (mitraillette)",
+  "subtitles.caliberforge.pump_shotgun.shoot": "Coup de feu (fusil à pompe)",
+  "subtitles.caliberforge.sniper_rifle.shoot": "Coup de feu (fusil de précision)",
+  "subtitles.caliberforge.tactical_pistol.reload": "Rechargement du pistolet",
+  "subtitles.caliberforge.smg.reload": "Rechargement de la mitraillette",
+  "subtitles.caliberforge.pump_shotgun.reload": "Rechargement du fusil à pompe",
+  "subtitles.caliberforge.sniper_rifle.reload": "Rechargement du fusil de précision",
+  "subtitles.caliberforge.empty_click": "Clic à vide",
+  "subtitles.caliberforge.reload_ready": "Arme prête",
+  "subtitles.caliberforge.bullet_impact": "Impact de balle"
 }

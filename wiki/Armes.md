@@ -1,7 +1,7 @@
 # Armes
 
 Caliber & Forge ajoute **4 armes à feu**, toutes fabriquées à l'[établi d'armurerie](Etabli-d-armurerie.md).
-Elles tirent de vrais projectiles sans gravité, avec du recul, des sons et des effets de bouche.
+Elles tirent de vrais projectiles sans gravité, avec du recul et leurs propres effets de bouche, de fumée et sons (tir et rechargement distincts pour chaque arme).
 
 ## Vue d'ensemble
 
@@ -10,7 +10,7 @@ Elles tirent de vrais projectiles sans gravité, avec du recul, des sons et des 
 | Pistolet tactique | `caliberforge:tactical_pistol` | Balles légères | 12 | 6 | 0,3 s par tir (3,3 tirs/s) | 1,4 s | ×0,85 | Polyvalent, précis, recul modéré |
 | Mitraillette (SMG) | `caliberforge:smg` | Balles légères | 30 | 4 | 10 tirs/s (tir continu) | 2,1 s | ×0,85 | Très haute cadence, courte et moyenne portée |
 | Fusil à pompe | `caliberforge:pump_shotgun` | Cartouches | 6 | 5 × 6 plombs (30 max) | 1,1 s par tir | 2,6 s | ×0,85 | Dégâts massifs à bout portant, cône de 6 plombs |
-| Fusil de précision | `caliberforge:sniper_rifle` | Balles lourdes | 4 | 24 | 1,75 s par tir | 3,2 s | ×0,55 | Longue portée, perce-armures et enchantements |
+| Fusil de précision | `caliberforge:sniper_rifle` | Balles lourdes | 4 | 24 | 1,75 s par tir | 3,2 s | ×0,4 | Longue portée, perce-armures et enchantements, lunette de visée |
 
 Toutes les armes partagent les mêmes règles : **clic gauche** pour tirer, **clic droit maintenu**
 pour viser (pose épaulée, zoom et dispersion divisée par deux), **`R`** pour recharger. Voir
@@ -119,8 +119,8 @@ plombs sur une cible proche.
 
 ## Fusil de précision
 
-L'arme la plus puissante : **24 dégâts** par balle, des projectiles très rapides et un zoom fort
-en visée.
+L'arme la plus puissante : **24 dégâts** par balle, des projectiles très rapides et une **lunette
+de visée** qui recouvre l'écran d'un masque circulaire avec réticule et zoome fortement la vue.
 
 | Caractéristique | Valeur |
 | --- | --- |
@@ -132,8 +132,8 @@ en visée.
 | Vitesse du projectile | 8,0 blocs/tick (portée pratique ≈ 800 blocs) |
 | Dispersion | 0,05° (quasi nulle) |
 | Recul | 4,0° |
-| Zoom en visée | ×0,55 (le plus fort du mod) |
-| Particularités | Les dégâts **ignorent les armures** et les **enchantements de protection** |
+| Zoom en visée | ×0,4 (le plus fort du mod), avec lunette de visée |
+| Particularités | Les dégâts **ignorent les armures** et les **enchantements de protection** ; en visée, le fusil est remplacé par la lunette (réticule et point rouge au centre de l'écran) |
 
 **Craft — établi d'armurerie :**
 
@@ -149,7 +149,7 @@ Coût : 5 lingots de titane + 3 lingots de plomb + 1 poudre à canon améliorée
 
 **Utilité et conseils :** élimine les cibles lourdement protégées (armure en diamant, Protection,
 Résistance) et couvre de très longues distances. Le temps de rechargement (3,2 s) et la cadence
-lente (1,75 s) punissent les tirs manqués : visez avec le clic droit (zoom ×0,55 et pose épaulée)
+lente (1,75 s) punissent les tirs manqués : visez avec le clic droit (lunette de visée, zoom ×0,4)
 et tirez balle par balle. On peut viser et tirer accroupi comme debout ; être accroupi réduit
 seulement votre silhouette.
 
@@ -167,7 +167,7 @@ seulement votre silhouette.
 - Tous les dégâts des armes à feu **ignorent la période d'invulnérabilité** après un coup : chaque
   balle d'une rafale compte.
 - Les dégâts du fusil de précision ignorent les armures et les enchantements de protection.
-- Les impacts produisent des particules et un petit claquement métallique sur les blocs.
+- Les impacts produisent de petites étincelles (et un peu de poussière sur les blocs) ainsi qu'un claquement discret.
 
 Voir aussi : [Munitions](Munitions.md) · [Établi d'armurerie](Etabli-d-armurerie.md) ·
 [Combat et contrôles](Combat-et-controles.md)

@@ -2,7 +2,6 @@ package com.laman0.caliberforge.item;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -10,6 +9,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.laman0.caliberforge.entity.AbstractBulletEntity;
 import com.laman0.caliberforge.entity.PistolBulletEntity;
+import com.laman0.caliberforge.registry.ModSounds;
 
 /**
  * Semi-automatic Tactical Pistol: accurate, quick to reload and available at mid game.
@@ -25,13 +25,17 @@ public final class TacticalPistolItem extends GunItem {
 			4.0F,
 			0.8F,
 			1.8F,
-			1.2F
+			1.0F
 	);
 
+	/**
+	 * Shouldered pose: the rear-sight notch sits at the screen centre on the view axis, so the
+	 * pistol stays level and its sights line up with the crosshair.
+	 */
 	private static final AimPose AIM_RIGHT = new AimPose(
-			-0.49797F, 0.3373F, 0.04349F, -0.05301F, -0.13707F, -0.04211F, 0.98824F);
+			-0.54043F, 0.36651F, 0.04213F, -0.05214F, -0.08704F, -0.00456F, 0.99483F);
 	private static final AimPose AIM_LEFT = new AimPose(
-			0.47692F, 0.34003F, 0.04571F, -0.05058F, 0.14072F, -0.02755F, 0.98837F);
+			0.54043F, 0.36651F, 0.04213F, -0.05214F, 0.08704F, 0.00456F, 0.99483F);
 
 	public TacticalPistolItem(Item.Properties properties) {
 		super(SPEC, properties);
@@ -49,7 +53,12 @@ public final class TacticalPistolItem extends GunItem {
 
 	@Override
 	public SoundEvent fireSound() {
-		return SoundEvents.CROSSBOW_SHOOT;
+		return ModSounds.TACTICAL_PISTOL_SHOOT;
+	}
+
+	@Override
+	public SoundEvent reloadSound() {
+		return ModSounds.TACTICAL_PISTOL_RELOAD;
 	}
 
 	@Override

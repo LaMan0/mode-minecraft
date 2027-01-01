@@ -2,10 +2,8 @@ package com.laman0.caliberforge.entity;
 
 import org.jspecify.annotations.Nullable;
 
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
@@ -21,6 +19,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.laman0.caliberforge.registry.ModDamageTypes;
+import com.laman0.caliberforge.registry.ModParticles;
+import com.laman0.caliberforge.registry.ModSounds;
 
 /**
  * Shared behaviour of every bullet fired by a Caliber &amp; Forge firearm:
@@ -91,7 +91,7 @@ public abstract class AbstractBulletEntity extends ThrowableItemProjectile {
 			}
 
 			Vec3 hitPosition = hitResult.getLocation();
-			serverLevel.sendParticles(ParticleTypes.CRIT, hitPosition.x, hitPosition.y, hitPosition.z, 6, 0.12, 0.12, 0.12, 0.05);
+			serverLevel.sendParticles(ModParticles.IMPACT_SPARK, hitPosition.x, hitPosition.y, hitPosition.z, 4, 0.06, 0.06, 0.06, 0.08);
 		}
 	}
 
@@ -101,8 +101,10 @@ public abstract class AbstractBulletEntity extends ThrowableItemProjectile {
 
 		if (this.level() instanceof ServerLevel serverLevel) {
 			Vec3 hitPosition = hitResult.getLocation();
-			serverLevel.sendParticles(ParticleTypes.CRIT, hitPosition.x, hitPosition.y, hitPosition.z, 4, 0.05, 0.05, 0.05, 0.03);
-			serverLevel.playSound(null, hitPosition.x, hitPosition.y, hitPosition.z, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.PLAYERS, 0.22F, 1.9F);
+			serverLevel.sendParticles(ModParticles.IMPACT_SPARK, hitPosition.x, hitPosition.y, hitPosition.z, 3, 0.04, 0.04, 0.04, 0.07);
+			serverLevel.sendParticles(ModParticles.IMPACT_DUST, hitPosition.x, hitPosition.y, hitPosition.z, 3, 0.05, 0.05, 0.05, 0.012);
+			serverLevel.playSound(null, hitPosition.x, hitPosition.y, hitPosition.z, ModSounds.BULLET_IMPACT, SoundSource.PLAYERS, 0.3F,
+					0.92F + serverLevel.getRandom().nextFloat() * 0.16F);
 		}
 	}
 

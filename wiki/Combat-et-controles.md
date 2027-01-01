@@ -20,10 +20,14 @@ principale pour viser et tirer.
 Maintenir le clic droit épaule l'arme :
 
 - **Pose épaulée** : le modèle 3D de l'arme remonte progressivement du coin bas-droit (ou bas-gauche
-  pour un joueur gaucher) vers le **centre de l'écran**, juste sous le réticule (l'arme reste
-  légèrement décalée et inclinée pour rester lisible), puis redescend quand vous relâchez le bouton.
+  pour un joueur gaucher) vers le **centre de l'écran**. L'arme reste d'aplomb (canon dans l'axe du
+  regard) et sa mire arrive exactement sur le réticule. Elle redescend quand vous relâchez le
+  bouton.
 - **Zoom du champ de vision** : ×0,85 pour le pistolet, la mitraillette et le fusil à pompe ;
-  ×0,55 pour le fusil de précision.
+  ×0,4 pour le fusil de précision.
+- **Lunette de visée (fusil de précision)** : en visant, un masque circulaire noir avec un
+  réticule (croix fine, poteaux épais, graduations et point rouge au centre de l'écran) recouvre
+  l'écran et remplace le fusil en première personne.
 - **Dispersion divisée par deux** : 0,8° → 0,4° (pistolet), 2,5° → 1,25° (mitraillette),
   cône de 8° → 4° (fusil à pompe), 0,05° → 0,025° (fusil de précision).
 - La visée s'interrompt toute seule si vous ouvrez un écran (inventaire, coffre…) ou pendant un
@@ -52,10 +56,12 @@ Maintenir le clic droit épaule l'arme :
   rechargement (toutes les piles du bon type sont additionnées).
 - Un rechargement ne démarre que si le chargeur n'est pas plein et qu'il reste au moins une
   munition du bon type (sinon un simple clic métallique retentit).
-- Pendant le rechargement : des sons d'arbalète s'enchaînent, la barre sous l'objet montre la
-  progression et la barre d'action affiche le temps restant.
-- À la fin, le chargeur est rempli au maximum avec les munitions disponibles ; le fusil à pompe
-  ajoute un cliquetis métallique.
+- Pendant le rechargement : chaque arme joue son propre son de rechargement (chargeur du pistolet,
+  chargeur et culasse de la mitraillette, insertion des cartouches puis pompe du fusil à pompe,
+  culasse du fusil de précision), la barre sous l'objet montre la progression et la barre d'action
+  affiche le temps restant.
+- À la fin, le chargeur est rempli au maximum avec les munitions disponibles et un clic métallique
+  signale que l'arme est prête.
 
 ## HUD et retours à l'écran
 
@@ -64,8 +70,8 @@ Maintenir le clic droit épaule l'arme :
 | Barre d'action (au-dessus de la barre d'objets) | Nom de l'arme, munitions du chargeur (`x / y`), réserve totale de munitions du bon type ; état « Rechargement… » ; messages « Appuie sur R pour recharger » ou « Plus de munitions » |
 | Barre sous l'objet (remplace la durabilité) | Chargeur restant (vert → rouge quand il baisse) ou progression du rechargement (orange) |
 | Infobulle de l'arme (survol dans l'inventaire) | Dégâts, munitions, chargeur, cadence, temps de rechargement, particularité et rappel des commandes (clic droit : viser · clic gauche : tirer) |
-| Effets de tir | Flamme et fumée à la sortie du canon, recul de la caméra, son propre à chaque arme |
-| Impacts | Particules sur l'entité ou le bloc touché, petit claquement métallique sur les blocs |
+| Effets de tir | Petit éclair et fines volutes de fumée à la sortie du canon, recul de la caméra, son de tir propre à chaque arme |
+| Impacts | Petites étincelles (et un peu de poussière sur les blocs), claquement discret d'impact |
 
 ## Dégâts et projectiles
 
@@ -91,7 +97,7 @@ Maintenir le clic droit épaule l'arme :
   dispersion, mais la réserve de balles part très vite.
 - **Fusil à pompe** : réservez-le aux distances courtes (moins de 15 blocs) et utilisez la visée
   pour concentrer les plombs.
-- **Fusil de précision** : installez-vous à distance, visez (zoom ×0,55, pose épaulée) et placez
+- **Fusil de précision** : installez-vous à distance, visez (lunette de visée, zoom ×0,4) et placez
   une balle par cible ; les cibles en armure ne résistent pas à ses 24 dégâts.
 - **Accroupi** : réduit votre silhouette et vous permet de viser ou tirer dans la même posture
   (le zoom vient toujours du clic droit, pas de l'accroupissement).

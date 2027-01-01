@@ -2,7 +2,6 @@ package com.laman0.caliberforge.item;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -10,10 +9,12 @@ import net.minecraft.world.phys.Vec3;
 
 import com.laman0.caliberforge.entity.AbstractBulletEntity;
 import com.laman0.caliberforge.entity.SniperBulletEntity;
+import com.laman0.caliberforge.registry.ModSounds;
 
 /**
- * Sniper Rifle: extreme damage at long range, armour and enchantment piercing, and a scope
- * that zooms the field of view strongly while aiming (right click held).
+ * Sniper Rifle: extreme damage at long range, armour and enchantment piercing, and a telescopic
+ * scope. Holding right click raises the rifle to the centre, then a circular scope view with a
+ * crosshair reticle fades in and zooms the field of view strongly.
  */
 public final class SniperRifleItem extends GunItem {
 	public static final GunSpec SPEC = new GunSpec(
@@ -26,13 +27,17 @@ public final class SniperRifleItem extends GunItem {
 			8.0F,
 			0.05F,
 			4.0F,
-			1.35F
+			1.0F
 	);
 
+	/**
+	 * Shouldered pose: the scope axis sits on the view axis so the rifle stays level while it rises
+	 * and the scope tube lines up with the screen centre.
+	 */
 	private static final AimPose AIM_RIGHT = new AimPose(
-			-0.49846F, 0.29414F, -0.24701F, -0.05301F, -0.12893F, -0.03295F, 0.98969F);
+			-0.54311F, 0.32476F, -0.27003F, -0.05214F, -0.08704F, -0.00456F, 0.99483F);
 	private static final AimPose AIM_LEFT = new AimPose(
-			0.4781F, 0.29591F, -0.24523F, -0.05073F, 0.13167F, -0.01929F, 0.98981F);
+			0.54311F, 0.32476F, -0.27003F, -0.05214F, 0.08704F, 0.00456F, 0.99483F);
 
 	public SniperRifleItem(Item.Properties properties) {
 		super(SPEC, properties);
@@ -50,17 +55,27 @@ public final class SniperRifleItem extends GunItem {
 
 	@Override
 	public float aimFovMultiplier() {
-		return 0.55F;
+		return 0.40F;
 	}
 
 	@Override
 	public SoundEvent fireSound() {
-		return SoundEvents.GENERIC_EXPLODE.value();
+		return ModSounds.SNIPER_RIFLE_SHOOT;
+	}
+
+	@Override
+	public SoundEvent reloadSound() {
+		return ModSounds.SNIPER_RIFLE_RELOAD;
 	}
 
 	@Override
 	public float fireVolume() {
-		return 1.25F;
+		return 1.35F;
+	}
+
+	@Override
+	public int muzzleSmokeCount() {
+		return 3;
 	}
 
 	@Override

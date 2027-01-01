@@ -49,7 +49,7 @@
   "tooltip.caliberforge.gun.fire_rate": "Fire rate: %s shots/s",
   "tooltip.caliberforge.gun.reload": "Reload: %s s",
   "tooltip.caliberforge.trait.cone": "Cone spread · heavy recoil",
-  "tooltip.caliberforge.trait.scope": "Armour-piercing · ×0.55 zoom while aiming (right click)",
+  "tooltip.caliberforge.trait.scope": "Armour-piercing · scope view (×0.4 zoom) while aiming (right click)",
   "tooltip.caliberforge.trait.auto": "Automatic fire",
   "tooltip.caliberforge.trait.semi_auto": "Semi-automatic fire",
   "tooltip.caliberforge.gun.controls": "Right click: aim · Left click: fire",
@@ -67,5 +67,16 @@
   "death.attack.shotgun_pellet": "%1$s was blasted away by %2$s",
   "death.attack.shotgun_pellet.item": "%1$s was blasted away by %2$s using %3$s",
   "death.attack.sniper_bullet": "%1$s was sniped by %2$s",
-  "death.attack.sniper_bullet.item": "%1$s was sniped by %2$s using %3$s"
+  "death.attack.sniper_bullet.item": "%1$s was sniped by %2$s using %3$s",
+  "subtitles.caliberforge.tactical_pistol.shoot": "Pistol shot",
+  "subtitles.caliberforge.smg.shoot": "SMG shot",
+  "subtitles.caliberforge.pump_shotgun.shoot": "Shotgun blast",
+  "subtitles.caliberforge.sniper_rifle.shoot": "Sniper rifle shot",
+  "subtitles.caliberforge.tactical_pistol.reload": "Pistol reload",
+  "subtitles.caliberforge.smg.reload": "SMG reload",
+  "subtitles.caliberforge.pump_shotgun.reload": "Shotgun reload",
+  "subtitles.caliberforge.sniper_rifle.reload": "Sniper rifle reload",
+  "subtitles.caliberforge.empty_click": "Dry fire click",
+  "subtitles.caliberforge.reload_ready": "Gun ready",
+  "subtitles.caliberforge.bullet_impact": "Bullet impact"
 }

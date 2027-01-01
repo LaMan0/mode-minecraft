@@ -1,7 +1,6 @@
 package com.laman0.caliberforge.item;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
@@ -18,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.laman0.caliberforge.entity.AbstractBulletEntity;
 import com.laman0.caliberforge.registry.ModComponents;
+import com.laman0.caliberforge.registry.ModParticles;
 
 /**
  * Base item for every firearm of Caliber &amp; Forge.
@@ -80,9 +80,34 @@ public abstract class GunItem extends Item {
 	 */
 	public abstract AimPose aimPoseLeft();
 
+	/**
+	 * Gunshot sound played for every shot; each firearm has its own sound.
+	 */
 	public abstract SoundEvent fireSound();
 
+	/**
+	 * Mechanical reload sound played when a reload starts (magazine, bolt or pump action).
+	 */
+	public abstract SoundEvent reloadSound();
+
+	/**
+	 * Base volume of the gunshot sound.
+	 */
 	public abstract float fireVolume();
+
+	/**
+	 * Number of muzzle flash particles spawned per shot.
+	 */
+	public int muzzleFlashCount() {
+		return 1;
+	}
+
+	/**
+	 * Number of muzzle smoke particles spawned per shot.
+	 */
+	public int muzzleSmokeCount() {
+		return 2;
+	}
 
 	public abstract AbstractBulletEntity createBullet(ServerLevel level, LivingEntity owner, Vec3 spawnPosition, ItemStack ammoStack);
 
@@ -125,12 +150,15 @@ public abstract class GunItem extends Item {
 	}
 
 	/**
-	 * Spawns the muzzle flash and smoke for one shot at the given position.
+	 * Spawns the small muzzle effects of one shot at the given position: a tiny flash at the barrel
+	 * tip and a few short-lived smoke wisps just ahead of it. The gun's own counts decide how many
+	 * particles a single shot emits.
 	 */
-	protected static void spawnMuzzleEffects(ServerLevel level, Vec3 position, boolean heavy) {
-		level.sendParticles(ParticleTypes.FLAME, position.x, position.y, position.z, 2, 0.02, 0.02, 0.02, 0.015);
-		level.sendParticles(heavy ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, position.x, position.y, position.z,
-				heavy ? 5 : 3, 0.04, 0.04, 0.04, 0.012);
-		level.sendParticles(ParticleTypes.WHITE_SMOKE, position.x, position.y, position.z, heavy ? 4 : 2, 0.03, 0.03, 0.03, 0.02);
+	protected void spawnMuzzleEffects(ServerLevel level, Vec3 position, Vec3 look) {
+		Vec3 muzzle = position.add(look.scale(0.06));
+		level.sendParticles(ModParticles.MUZZLE_FLASH, muzzle.x, muzzle.y, muzzle.z,
+				this.muzzleFlashCount(), 0.012, 0.012, 0.012, 0.0);
+		level.sendParticles(ModParticles.MUZZLE_SMOKE, muzzle.x, muzzle.y, muzzle.z,
+				this.muzzleSmokeCount(), 0.02, 0.02, 0.02, 0.012);
 	}
 }

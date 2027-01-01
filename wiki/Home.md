@@ -3,7 +3,8 @@
 **Caliber & Forge** est un mod Fabric pour **Minecraft Java 26.3** (Lunar Client avec l'addon Fabric
 et **Fabric API**). Il ajoute une métallurgie maison (plomb, titane, soufre, nitre), de la poudre à
 canon améliorée, trois types de munitions, un **établi d'armurerie** et **quatre armes à feu** avec
-de vrais projectiles, du recul, des sons et des modèles 3D en main.
+de vrais projectiles, du recul, des sons propres à chaque arme, des modèles 3D en main et une
+lunette de visée pour le fusil de précision.
 
 ## Sommaire du wiki
 
@@ -13,7 +14,7 @@ de vrais projectiles, du recul, des sons et des modèles 3D en main.
 | [Munitions](Munitions.md) | Poudre à canon améliorée, balles légères, cartouches, balles lourdes : recettes et usages |
 | [Établi d'armurerie](Etabli-d-armurerie.md) | Comment fabriquer et utiliser l'établi, et la liste de ses recettes |
 | [Armes](Armes.md) | Fiche complète des 4 armes : statistiques, craft à l'établi, rôle et conseils |
-| [Combat et contrôles](Combat-et-controles.md) | Commandes, visée (pose épaulée), tir, rechargement, HUD, projectiles et dégâts |
+| [Combat et contrôles](Combat-et-controles.md) | Commandes, visée (pose épaulée, lunette de visée), tir, rechargement, HUD, projectiles et dégâts |
 
 ## Vue d'ensemble du contenu
 

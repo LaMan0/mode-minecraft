@@ -15,9 +15,16 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.event.client.player.ClientPreAttackCallback;
 
 import com.laman0.caliberforge.CaliberForge;
+import com.laman0.caliberforge.client.particle.ImpactDustParticle;
+import com.laman0.caliberforge.client.particle.ImpactSparkParticle;
+import com.laman0.caliberforge.client.particle.MuzzleFlashParticle;
+import com.laman0.caliberforge.client.particle.MuzzleSmokeParticle;
 import com.laman0.caliberforge.item.GunItem;
 import com.laman0.caliberforge.item.GunSpec;
 import com.laman0.caliberforge.item.GunState;
@@ -27,6 +34,7 @@ import com.laman0.caliberforge.network.ReloadGunPayload;
 import com.laman0.caliberforge.registry.ModComponents;
 import com.laman0.caliberforge.registry.ModEntityTypes;
 import com.laman0.caliberforge.registry.ModMenus;
+import com.laman0.caliberforge.registry.ModParticles;
 
 /**
  * Client entrypoint: renderers, armory bench screen, key binding and firearm input.
@@ -56,6 +64,13 @@ public final class CaliberForgeClient implements ClientModInitializer {
 		EntityRenderers.register(ModEntityTypes.SHOTGUN_PELLET, ThrownItemRenderer::new);
 		EntityRenderers.register(ModEntityTypes.SNIPER_BULLET, ThrownItemRenderer::new);
 		MenuScreens.register(ModMenus.ARMORY_BENCH, ArmoryBenchScreen::new);
+
+		ParticleProviderRegistry registry = ParticleProviderRegistry.getInstance();
+		registry.register(ModParticles.MUZZLE_FLASH, MuzzleFlashParticle.Provider::new);
+		registry.register(ModParticles.MUZZLE_SMOKE, MuzzleSmokeParticle.Provider::new);
+		registry.register(ModParticles.IMPACT_SPARK, ImpactSparkParticle.Provider::new);
+		registry.register(ModParticles.IMPACT_DUST, ImpactDustParticle.Provider::new);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.HELD_ITEM_TOOLTIP, CaliberForge.id("sniper_scope"), new SniperScopeOverlay());
 
 		ClientPreAttackCallback.EVENT.register(CaliberForgeClient::onPreAttack);
 		ClientPlayNetworking.registerGlobalReceiver(GunFeedbackPayload.TYPE, (payload, context) -> RecoilManager.addRecoil(payload.recoilDegrees()));
