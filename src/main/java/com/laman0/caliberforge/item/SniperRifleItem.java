@@ -16,8 +16,8 @@ import com.laman0.caliberforge.registry.ModSounds;
  * scope. Holding right click raises the rifle to the centre and brings the scope of the rifle's
  * own 3D model up to the eye: the boxy gunmetal eyepiece with its square cyan lens grows and
  * advances to the centre of the screen until the lens fills the view. The lens view then takes
- * over: the eyepiece is redrawn at the eye from the same model (square frame, cyan glass, round
- * magnified opening with a matching reticle) and shows the world magnified with glass distortion,
+ * over: the eyepiece is redrawn at the eye from the same model (square frame, cyan glass lip,
+ * square magnified opening with a matching reticle) and shows the world magnified with glass distortion,
  * while the world around the scope stays visible, blurred and darkened.
  */
 public final class SniperRifleItem extends GunItem {

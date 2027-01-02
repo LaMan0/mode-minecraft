@@ -1,14 +1,14 @@
 #version 330
 #extension GL_ARB_separate_shader_objects : require
 
-// Sniper scope post effect. Inside the circular lens (centred on screen, radius LensRadius times
-// the smallest screen side) the world is magnified, bent by a barrel distortion and split into
-// slightly shifted red/green/blue samples (chromatic aberration), then tinted like coated glass.
-// Outside the lens the world stays visible but out of focus (disc blur), desaturated and darker,
-// so the player sees around the scope. The rifle's own boxy eyepiece (square gunmetal frame, cyan
-// glass corners, retaining ring and reticle) is drawn afterwards by the HUD overlay; its
-// transparent circular centre, of radius LensRadius times the smallest screen side, lets this
-// lens image show through.
+// Sniper scope post effect. Inside the square lens (centred on screen, half side LensHalfSize
+// times the smallest screen side) the world is magnified, bent by a barrel distortion and split
+// into slightly shifted red/green/blue samples (chromatic aberration), then tinted like coated
+// glass. Outside the square lens the world stays visible but out of focus (disc blur),
+// desaturated and darker, so the player sees around the scope. The rifle's own boxy eyepiece
+// (square gunmetal frame, cyan glass lip and reticle) is drawn afterwards by the HUD overlay;
+// its transparent square centre, of half side LensHalfSize times the smallest screen side (less
+// the slim glass lip), lets this square lens image show through.
 
 uniform sampler2D InSampler;
 
@@ -20,7 +20,7 @@ layout(std140) uniform SamplerInfo {
 };
 
 layout(std140) uniform ScopeConfig {
-    float LensRadius;
+    float LensHalfSize;
     float Magnification;
     float Distortion;
     float Aberration;
@@ -58,21 +58,22 @@ void main() {
     vec2 center = OutSize * 0.5;
     vec2 pixel = texCoord * OutSize - center;
     float minDim = min(OutSize.x, OutSize.y);
-    float lensRadius = LensRadius * minDim;
-    float radius = length(pixel);
-    float rn = radius / lensRadius;
+    float lensHalf = LensHalfSize * minDim;
+    // Square distance from the centre: the sight picture is a square, not a circle.
+    float squareDistance = max(abs(pixel.x), abs(pixel.y));
+    float squareNorm = squareDistance / lensHalf;
 
     vec3 color;
 
-    if (rn < 1.0) {
-        // Sight picture seen through the lens.
+    if (squareNorm < 1.0) {
+        // Sight picture seen through the square lens.
 
         // Source pixel offset from the screen centre: divided by the magnification, plus a
         // quadratic barrel term that squeezes more of the scene towards the edge of the lens.
-        float scale = (1.0 / Magnification) * (1.0 + Distortion * rn * rn);
+        float scale = (1.0 / Magnification) * (1.0 + Distortion * squareNorm * squareNorm);
 
         // Chromatic aberration grows with the square of the distance from the centre.
-        float chromatic = Aberration * rn * rn;
+        float chromatic = Aberration * squareNorm * squareNorm;
 
         vec2 uvGreen = clamp(texCoord + pixel * (scale - 1.0) / OutSize, 0.0, 1.0);
         vec2 uvRed = clamp(texCoord + pixel * (scale * (1.0 + chromatic) - 1.0) / OutSize, 0.0, 1.0);
@@ -86,8 +87,8 @@ void main() {
         color *= vec3(0.955, 0.985, 1.02);
         color = color * 0.94 + vec3(0.006, 0.012, 0.016);
 
-        // Inner shadow cast by the tube wall on the rim of the lens.
-        float rim = smoothstep(0.68, 1.0, rn);
+        // Inner shadow cast by the tube wall on the rim of the square lens.
+        float rim = smoothstep(0.68, 1.0, squareNorm);
         color *= 1.0 - RimDarkening * rim * rim;
     } else {
         // World seen around the scope: blurred, slightly desaturated and darkened.
@@ -97,7 +98,7 @@ void main() {
         color *= OutsideDarken;
 
         // Soft extra darkening towards the edges of the screen.
-        float edge = smoothstep(LensRadius, 0.98, radius / minDim);
+        float edge = smoothstep(LensHalfSize, 0.98, squareDistance / minDim);
         color *= 1.0 - 0.5 * edge * edge;
     }
 

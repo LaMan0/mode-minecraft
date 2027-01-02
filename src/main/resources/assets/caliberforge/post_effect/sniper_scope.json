@@ -17,7 +17,7 @@
 			"uniforms": {
 				"ScopeConfig": [
 					{
-						"name": "LensRadius",
+						"name": "LensHalfSize",
 						"type": "float",
 						"value": 0.335
 					},

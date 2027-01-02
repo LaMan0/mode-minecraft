@@ -30,7 +30,7 @@ Maintenir le clic droit épaule l'arme :
   lui-même qui monte jusqu'à l'œil, sans fondu au noir : l'oculaire carré en métal sombre et sa
   lentille bleu cyan, posés sur le fusil, grandissent et avancent jusqu'au centre de l'écran en
   environ 0,45 s. Quand la lentille occupe la vue, le fusil laisse place à cet oculaire à l'œil,
-  reproduit d'après le modèle (cadre carré gris, verre bleu dans les coins, ouverture ronde au
+  reproduit d'après le modèle (cadre carré gris, lèvre de verre bleu cyan, ouverture carrée au
   centre) : la vue y est grossie avec une déformation de barillet, de fines franges colorées sur
   les bords et un bord assombri. Le réticule est gravé dans la lunette : croix fine, poteaux épais,
   graduations de tir et de vent, et point central bleu clair exactement au centre de l'écran, là où
@@ -119,8 +119,10 @@ Maintenir le clic droit épaule l'arme :
 ## Guide de l'armurier
 
 Un livre écrit, le **Guide de l'armurier** (`caliberforge:guide_book`), est donné dans l'inventaire
-de chaque joueur lors de sa première arrivée dans un monde. Un clic droit l'ouvre : ses 21 pages
-résument les armes, munitions, minerais, blocs, l'établi d'armurerie, les crafts et les commandes.
+de chaque joueur lors de sa première arrivée dans un monde. Un clic droit l'ouvre sur un écran de
+livre illustré : ses 23 pages résument les armes, munitions, minerais, blocs, l'établi d'armurerie,
+les crafts et les commandes, et chaque page montre sous le texte une image des objets à utiliser,
+des blocs et de la disposition des recettes.
 On peut aussi l'obtenir dans l'onglet créatif ou avec `/give @s caliberforge:guide_book`.
 
 Voir aussi : [Armes](Armes.md) · [Munitions](Munitions.md) · [Établi d'armurerie](Etabli-d-armurerie.md)

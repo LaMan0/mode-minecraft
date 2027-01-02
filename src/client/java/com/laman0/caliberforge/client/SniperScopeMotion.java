@@ -22,14 +22,18 @@ import net.minecraft.util.Mth;
  * <p>where {@code pLens} is the lens centre of the current shouldered (or rising) pose,
  * {@code advanceZ} goes from 0 to {@code AIM_LENS_DISTANCE - FINAL_LENS_DISTANCE} and
  * {@code scale} goes from 1 to the value that makes the square lens cover two thirds of the
- * screen height (radius {@link #LENS_FRACTION} of the smallest screen side) when the motion
+ * screen height (half side {@link #LENS_FRACTION} of the smallest screen side) when the motion
  * completes. That final scale depends on the field of view the game uses for the first-person
  * hand (a fixed 70 degrees, adjusted only in water or lava) and on the window aspect, so it is
  * computed every frame; the scope then lands exactly on the HUD eyepiece drawn by
  * {@link SniperScopeOverlay}.
  */
 public final class SniperScopeMotion {
-	/** Radius of the circular lens aperture as a fraction of the smallest screen side. */
+	/**
+	 * Half side of the square cyan lens plate in the scope view, as a fraction of the smallest
+	 * screen side: the outer edge of the glass lip in {@code sniper_scope.png} and
+	 * {@code LensHalfSize} in {@code sniper_scope.json}.
+	 */
 	public static final float LENS_FRACTION = 0.335F;
 	/**
 	 * Half side of the square cyan lens plate of the rifle model, in view blocks: 1.1 model units
@@ -104,12 +108,12 @@ public final class SniperScopeMotion {
 	}
 
 	/**
-	 * Half size of the model's lens circle on screen while the scope is still coming up, as a
-	 * fraction of the screen height. At the alignment point this equals
+	 * Half side of the model's square lens plate on screen while the scope is still coming up, as
+	 * a fraction of the screen height. At the alignment point this equals
 	 * {@link #LENS_FRACTION} times the smallest screen side divided by the height, which is the
-	 * radius of the HUD eyepiece's circular aperture.
+	 * half side of the HUD eyepiece's square aperture.
 	 */
-	public static float lensRadiusOfHeight(float scopeAmount) {
+	public static float lensHalfSizeOfHeight(float scopeAmount) {
 		Framing framing = framing();
 		float rise = rise(scopeAmount);
 		float scale = 1.0F + (framing.finalScale() - 1.0F) * rise;

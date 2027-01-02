@@ -83,7 +83,7 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
   bleu cyan, posés sur le fusil, grandissent et avancent jusqu'au centre de l'écran en environ
   0,45 s (le fusil reste épaulé tant que la lunette n'est pas revenue). Quand la lentille occupe la
   vue, le fusil est remplacé par l'oculaire à l'œil, reproduit d'après le modèle (même cadre carré
-  gris, même verre bleu dans les coins, ouverture ronde au centre) : la vue y est grossie (zoom
+  gris, même lèvre de verre bleu cyan, ouverture carrée au centre) : la vue y est grossie (zoom
   ×0,4 au total) avec une déformation de barillet, de fines franges colorées sur les bords et un
   bord assombri, et le réticule est gravé dans la lunette : croix fine, poteaux épais, graduations
   de tir et de vent, et point central bleu clair lumineux exactement au centre de l'écran, là où
@@ -115,11 +115,13 @@ sur la tête, c'est l'icône 2D qui s'affiche. Les modèles se trouvent dans
 
 Un **livre écrit** (`caliberforge:guide_book`, « Guide de l'armurier ») est donné automatiquement
 dans l'inventaire de chaque joueur lors de sa première arrivée dans un monde (création du monde ou
-première connexion). Il se lit par un clic droit, comme un livre écrit vanilla : 21 pages illustrées
-de recettes en grille qui expliquent les armes, les munitions, les minerais, les blocs, l'établi
-d'armurerie, leurs crafts (et dans quel bloc les faire), les commandes, la lunette et des conseils.
-Le texte suit la langue du joueur (`fr_fr` / `en_us`). Le livre est aussi disponible dans l'onglet
-créatif et par `/give @s caliberforge:guide_book`.
+première connexion). Un clic droit l'ouvre sur un écran de livre illustré de 23 pages : sous le
+texte, chaque page montre une image des objets, des blocs et des recettes (grilles 3×3 aux couleurs
+des emplacements, sens de la transformation, ingrédients et résultat). Le livre explique les armes,
+les munitions, les minerais, les blocs de stockage, l'établi d'armurerie, leurs crafts (et dans quel
+bloc les faire), la lunette carrée, les commandes et des conseils. Le texte suit la langue du joueur
+(`fr_fr` / `en_us`). Le livre est aussi disponible dans l'onglet créatif et par
+`/give @s caliberforge:guide_book`.
 
 ---
 
@@ -238,21 +240,25 @@ réécrit proprement les mêmes fichiers.
 Les sprites de particules (`textures/particle/`), les textures de la lunette de visée
 (`textures/gui/sniper_scope.png` pour l'oculaire à l'œil et `sniper_scope_glint.png` pour l'éclat
 de verre), les textures des tracantes (`textures/entity/bullet_glow.png` et `bullet_tracer.png`),
-l'icône du guide (`textures/item/guide_book.png`) et les sons (`sounds/*.ogg`, Vorbis mono
-44,1 kHz) sont fournis tels quels dans le dépôt : ils ne sont pas produits par
+l'icône du guide (`textures/item/guide_book.png`), les illustrations des pages du guide
+(`textures/gui/guide/page_NN.png`, 23 bandes de 114 pixels de large) et les sons (`sounds/*.ogg`,
+Vorbis mono 44,1 kHz) sont fournis tels quels dans le dépôt : ils ne sont pas produits par
 `generate_textures.py`. L'oculaire de `sniper_scope.png` est reproduit d'après la lunette du modèle
 3D du fusil (`models/item/sniper_rifle_in_hand.json` et les lignes 4-5 et 14-15 de
-`textures/item/sniper_rifle_model.png`) : cadre carré en métal sombre, verre bleu cyan dans les
-coins et ouverture ronde centrale, avec le réticule (croix, poteaux, graduations, point bleu clair).
+`textures/item/sniper_rifle_model.png`) : cadre carré en métal sombre, lèvre de verre bleu cyan qui
+entoure l'ouverture carrée centrale, avec le réticule (croix, poteaux, graduations, point bleu clair).
 
 L'effet de la lentille de la lunette est un effet de post-traitement du jeu : sa configuration est
 dans `assets/caliberforge/post_effect/sniper_scope.json` et son shader dans
 `assets/caliberforge/shaders/post/sniper_scope.fsh` (grossissement, déformation, franges colorées
-et flou du décor autour de la lunette). La découpe circulaire transparente au centre de
-`sniper_scope.png` a un rayon de 0,335 de la largeur de la texture, comme `LensRadius` dans le
-fichier de l'effet : les deux cercles doivent rester identiques. Pendant la montée, c'est le
-modèle 3D du fusil qui approche de l'œil (`SniperScopeMotion`), et la lentille du modèle arrive
-exactement à la taille et à la place de cette ouverture.
+et flou du décor autour de la lunette). Dans `sniper_scope.png`, l'ouverture carrée transparente a
+un demi-côté de 0,324 de la largeur de la texture et la lèvre de verre cyan qui la borde va jusqu'à
+0,335 ; le carré grossi par le shader (`LensHalfSize` = 0,335 dans le fichier de l'effet) s'arrête
+au bord extérieur de cette lèvre, sous le verre opaque : la vue grossie ne laisse donc aucune
+fente, et ces repères (texture, `LensHalfSize`, `LENS_FRACTION` du modèle) doivent rester
+accordés. Pendant la montée, c'est le modèle 3D du fusil qui approche de l'œil
+(`SniperScopeMotion`), et la lentille du modèle arrive exactement à la taille et à la place de ce
+carré.
 
 ---
 

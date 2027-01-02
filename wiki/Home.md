@@ -24,7 +24,7 @@ lunette de visée pour le fusil de précision.
 - **1 poudre** : la poudre à canon améliorée.
 - **3 munitions** : balles de calibre léger, cartouches de fusil à pompe, balles lourdes de précision.
 - **4 armes** : pistolet tactique, mitraillette (SMG), fusil à pompe, fusil de précision.
-- **1 livre** : le Guide de l'armurier, donné dans l'inventaire à la première arrivée dans un monde ; un clic droit l'ouvre (21 pages : armes, minerais, blocs, crafts, commandes et conseils).
+- **1 livre** : le Guide de l'armurier, donné dans l'inventaire à la première arrivée dans un monde ; un clic droit l'ouvre sur un écran de livre illustré (23 pages : armes, minerais, blocs, crafts en images, commandes et conseils).
 
 ## Démarrage rapide
 

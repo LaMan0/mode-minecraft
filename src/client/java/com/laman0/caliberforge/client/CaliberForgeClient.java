@@ -22,6 +22,7 @@ import com.laman0.caliberforge.client.particle.ImpactDustParticle;
 import com.laman0.caliberforge.client.particle.ImpactSparkParticle;
 import com.laman0.caliberforge.client.particle.MuzzleFlashParticle;
 import com.laman0.caliberforge.client.particle.MuzzleSmokeParticle;
+import com.laman0.caliberforge.item.GuideBookOpener;
 import com.laman0.caliberforge.item.GunItem;
 import com.laman0.caliberforge.item.GunSpec;
 import com.laman0.caliberforge.item.GunState;
@@ -68,6 +69,7 @@ public final class CaliberForgeClient implements ClientModInitializer {
 		registry.register(ModParticles.IMPACT_SPARK, ImpactSparkParticle.Provider::new);
 		registry.register(ModParticles.IMPACT_DUST, ImpactDustParticle.Provider::new);
 		SniperScopeOverlay.register();
+		GuideBookOpener.setClientOpener(() -> Minecraft.getInstance().gui.setScreen(new GuideBookScreen()));
 
 		ClientPreAttackCallback.EVENT.register(CaliberForgeClient::onPreAttack);
 		ClientPlayNetworking.registerGlobalReceiver(GunFeedbackPayload.TYPE, (payload, context) -> RecoilManager.addRecoil(payload.recoilDegrees()));

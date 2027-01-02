@@ -14,18 +14,49 @@ import net.minecraft.world.item.component.WrittenBookContent;
  *
  * <p>Each page is built from two translation keys, {@code book.caliberforge.guide.pN.title} and
  * {@code book.caliberforge.guide.pN.body}, so the book follows the player's language. The title
- * is drawn bold dark red above the body text. Pages are kept short enough to fit the vanilla
- * book screen (14 lines of 114 pixels) without being cut off.</p>
+ * is drawn bold dark red above the body text. Pages are kept short enough to fit the illustrated
+ * book screen ({@code GuideBookScreen}): a title line, at most eight body lines of 114 pixels and
+ * an illustration strip of {@link #imageHeight(int)} pixels drawn below the text, so every page
+ * fits the 128 pixel page height without being cut off.</p>
  */
 public final class GuideBook {
-	/** Number of pages in the guide; every page must have a title and a body in both lang files. */
-	public static final int PAGE_COUNT = 21;
+	/** Number of pages in the guide; every page must have a title, a body and an illustration. */
+	public static final int PAGE_COUNT = 23;
 	/** Book title shown in the book screen header (32 characters at most). */
 	public static final String TITLE = "Caliber & Forge";
 	/** Author shown in the item tooltip. */
 	public static final String AUTHOR = "Caliber & Forge";
 
+	/**
+	 * Height in logical pixels of each page illustration ({@code textures/gui/guide/page_NN.png},
+	 * always 114 pixels wide), in page order. The book screen places the strip right below the
+	 * wrapped text, and the guide pages are written so that nine text lines plus the strip fit in
+	 * the page.
+	 */
+	private static final int[] PAGE_IMAGE_HEIGHTS = {
+		40, 54, 34, 34, 34, 34, 56, 40, 34, 40, 56, 76, 54, 34, 54, 54, 54, 54, 34, 40, 34, 34, 34
+	};
+
 	private GuideBook() {
+	}
+
+	/**
+	 * Text of one guide page as shown in the book: the bold dark red title, a line break and the
+	 * localized body. The server resolves this text for the written book item.
+	 */
+	public static Component pageText(int page) {
+		String base = "book.caliberforge.guide.p" + page;
+		return Component.empty()
+				.append(Component.translatable(base + ".title").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD))
+				.append(Component.literal("\n"))
+				.append(Component.translatable(base + ".body"));
+	}
+
+	/**
+	 * Height in logical pixels of the illustration of the given page (1-based).
+	 */
+	public static int imageHeight(int page) {
+		return PAGE_IMAGE_HEIGHTS[page - 1];
 	}
 
 	/**
@@ -37,12 +68,7 @@ public final class GuideBook {
 		List<Filterable<Component>> pages = new ArrayList<>(PAGE_COUNT);
 
 		for (int page = 1; page <= PAGE_COUNT; page++) {
-			String base = "book.caliberforge.guide.p" + page;
-			Component text = Component.empty()
-					.append(Component.translatable(base + ".title").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD))
-					.append(Component.literal("\n"))
-					.append(Component.translatable(base + ".body"));
-			pages.add(Filterable.passThrough(text));
+			pages.add(Filterable.passThrough(pageText(page)));
 		}
 
 		return new WrittenBookContent(Filterable.passThrough(TITLE), AUTHOR, 0, pages, true);

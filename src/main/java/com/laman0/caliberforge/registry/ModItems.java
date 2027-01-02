@@ -12,12 +12,12 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.WrittenBookItem;
 
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 
 import com.laman0.caliberforge.CaliberForge;
 import com.laman0.caliberforge.item.GuideBook;
+import com.laman0.caliberforge.item.GuideBookItem;
 import com.laman0.caliberforge.item.PumpShotgunItem;
 import com.laman0.caliberforge.item.SmgItem;
 import com.laman0.caliberforge.item.SniperRifleItem;
@@ -53,7 +53,7 @@ public final class ModItems {
 			new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 	public static final Item SNIPER_RIFLE = register("sniper_rifle", SniperRifleItem::new,
 			new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
-	public static final Item GUIDE_BOOK = register("guide_book", WrittenBookItem::new,
+	public static final Item GUIDE_BOOK = register("guide_book", GuideBookItem::new,
 			new Item.Properties().stacksTo(1).component(DataComponents.WRITTEN_BOOK_CONTENT, GuideBook.content()));
 
 	public static final ResourceKey<CreativeModeTab> CREATIVE_TAB_KEY = ResourceKey.create(

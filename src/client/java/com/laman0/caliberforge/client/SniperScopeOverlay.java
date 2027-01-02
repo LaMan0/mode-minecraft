@@ -31,10 +31,10 @@ import com.laman0.caliberforge.item.SniperRifleItem;
  * <ul>
  * <li>the bell's rear face as the square gunmetal frame, coloured from the model texture
  * (rows 4-5 of {@code sniper_rifle_model.png}) so it matches the 3D scope;</li>
- * <li>the square cyan lens plate of the model (rows 14-15) as blue glass in the four corners
- * around the circular aperture, with a cool sheen and the tube's inner shadow;</li>
- * <li>a slim retaining ring around the clear circular aperture, whose transparent centre lets the
- * magnified, barrel-distorted and colour-fringed lens view show through;</li>
+ * <li>the rim of the square cyan lens plate of the model (rows 14-15) as a blue glass lip with a
+ * lit edge, around the sight picture;</li>
+ * <li>a square clear aperture, whose transparent centre lets the magnified, barrel-distorted and
+ * colour-fringed square lens view show through;</li>
  * <li>a reticle that matches the scope: etched duplex crosshair, holdover and windage ticks and
  * an illuminated cyan centre dot in the lens's own cyan, exactly on the screen centre where the
  * rifle fires.</li>
@@ -52,10 +52,13 @@ import com.laman0.caliberforge.item.SniperRifleItem;
  */
 public final class SniperScopeOverlay implements HudElement {
 	/**
-	 * Eyepiece at the eye: square gunmetal bell frame, cyan lens plate and reticle, with a
-	 * transparent circular aperture of radius {@link SniperScopeMotion#LENS_FRACTION} at its
-	 * centre. Colours and proportions are taken from the scope of the rifle's 3D model
-	 * ({@code sniper_rifle_in_hand.json} and {@code sniper_rifle_model.png}).
+	 * Eyepiece at the eye: square gunmetal bell frame, cyan glass lip and reticle, around a
+	 * transparent square aperture (half side 0.324 of the texture width) whose border is covered
+	 * by the glass lip. The scope post effect draws the magnified view in a square of half side
+	 * {@link SniperScopeMotion#LENS_FRACTION} (0.335, the outer edge of the model's cyan lens
+	 * plate), so the magnified square ends under the opaque lip and leaves no gap. Colours and
+	 * proportions are taken from the scope of the rifle's 3D model ({@code sniper_rifle_in_hand.json}
+	 * and {@code sniper_rifle_model.png}).
 	 */
 	private static final Identifier TEXTURE = CaliberForge.id("textures/gui/sniper_scope.png");
 	private static final Identifier GLINT_TEXTURE = CaliberForge.id("textures/gui/sniper_scope_glint.png");
@@ -175,9 +178,9 @@ public final class SniperScopeOverlay implements HudElement {
 		}
 
 		if (atEye) {
-			// The rifle's own eyepiece at the eye: its bell frame, cyan glass and reticle, with a
-			// transparent circular centre where the magnified lens post effect shows through. It
-			// is the same size and place as the lens of the 3D model on the last approach frame.
+			// The rifle's own eyepiece at the eye: its bell frame, cyan glass lip and reticle, with
+			// a transparent square centre where the magnified lens post effect shows through. It
+			// is the same size and place as the square lens of the 3D model on the last frame.
 			// Blit coordinates are top-left based, so centre the square on the screen.
 			graphics.blit(
 					RenderPipelines.GUI_TEXTURED,
@@ -195,11 +198,11 @@ public final class SniperScopeOverlay implements HudElement {
 
 		if (glint > 0.002F) {
 			// While the 3D scope is still coming up, size the glint to the lens of the model as it
-			// appears on screen; at the eye it matches the circular aperture of the eyepiece.
-			float lensRadius = atEye
+			// appears on screen; at the eye it matches the square aperture of the eyepiece.
+			float lensHalf = atEye
 					? SniperScopeMotion.LENS_FRACTION * size
-					: SniperScopeMotion.lensRadiusOfHeight(progress) * height;
-			drawCentered(graphics, GLINT_TEXTURE, lensRadius, glint);
+					: SniperScopeMotion.lensHalfSizeOfHeight(progress) * height;
+			drawCentered(graphics, GLINT_TEXTURE, lensHalf, glint);
 
 			// Short pale glare over the whole screen: it masks the instant where the 3D scope of
 			// the rifle is replaced by the eyepiece and lens view, like light catching the glass.
